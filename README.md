@@ -14,19 +14,22 @@ With uSozluk, you can block users, titles, and entries, view images within entri
 
 ## Features
 
-- **Mobile Support** — Use uSozluk on all Chromium-based/Firefox-based browsers (via Quetta Browser/Firefox Mobile).
-- **Block Users, Titles, and Entries** — instantly hide content you don't want to see; blocked items are removed from the DOM.
-- **Remote Subscriptions** — Subscribe to any JSON blocklist URL.
-- **Auto-Sync** — Automatically update all your subscriptions at 6 hours / 12 hours / 1 day / 2 days / 1 week intervals.
-- **Manual & Bulk Update** — "update now" button next to each list, or a single "update all" button for all lists.
-- **Quick Block Buttons** — add a one-click ✕ block button next to usernames, titles, and entries.
-- **Universal Blocklist** — Community-maintained, pre-loaded blocklist with 2,700+ users (add with a single click). Powered by berkaygediz/universal-blocklist.
-- **Image Gallery** — display image links inside entries as a horizontal thumbnail strip; full-screen lightbox with keyboard navigation.
-- **Auto-Expand** — automatically click all "continue reading" buttons.
-- **Manage Your Lists** — export/import your block lists as JSON, merge them, or clear them.
-- **Real-Time Updates** — changes are applied instantly across Ekşi Sözlük.
-- **Customizable Interface** — on/off toggle for each setting; accessible from the options page or popup.
-- **Privacy Friendly** — runs only on Ekşi Sözlük domains; no tracking, no servers, no analytics, no ads.
+- **Mobile Support:** Use uSozluk on all Chromium-based/Firefox-based browsers (via Quetta Browser/Firefox Mobile).
+- **Block Users, Titles, and Entries:** Removes blocked content from the DOM.
+- **Profile Page Integration:** Block/unblock users directly from their profile pages.
+- **Remote Subscriptions:** Subscribe to JSON blocklist URLs.
+- **Auto-Sync:** Update subscriptions at configurable intervals.
+- **Manual & Bulk Update:** Update lists individually or all at once.
+- **Quick Block Buttons:** Adds ✕ block buttons next to usernames, titles, and entries.
+- **Universal Blocklist:** Pre-loaded community blocklist with 3,000+ users.
+- **Image Gallery:** Displays image links as thumbnails with a full-screen lightbox.
+- **Smart Link Chips:** Converts external links into domain-only chips.
+- **Auto-Expand:** Auto-clicks "continue reading" buttons.
+- **Manage Your Lists:** Export, import, merge, or clear block lists as JSON.
+- **Instant Feedback:** Toast notifications for block/unblock actions.
+- **Real-Time Updates:** Applies changes instantly without page refreshes.
+- **Customizable Interface:** Toggle features from the popup or options page.
+- **Local & Private:** Runs locally on Ekşi Sözlük domains; no tracking, servers, or ads.
 
 ## Disclaimer
 

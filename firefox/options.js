@@ -28,21 +28,19 @@ function clearElement(element) {
   }
 }
 
-async function requestPermissions(permissions) {
+function requestPermissions(permissions) {
   if (
     !browser.permissions ||
     typeof browser.permissions.request !== "function"
   ) {
     console.warn("permissions.request not supported, assuming granted");
-    return true;
+    return Promise.resolve(true);
   }
 
-  try {
-    return await browser.permissions.request(permissions);
-  } catch (err) {
+  return browser.permissions.request(permissions).catch((err) => {
     console.error("Permission request error:", err);
     return false;
-  }
+  });
 }
 
 async function getStorageData(key) {
@@ -309,9 +307,9 @@ function renderSubscriptions() {
     ["remoteSubscriptions", "syncIntervalMinutes"],
     (result) => {
       const subs = result.remoteSubscriptions || [];
-      const syncIntervalSelect = document.getElementById("syncIntervalSelect");
-
       cachedSubscriptionUrls = subs.map((s) => s.url);
+
+      const syncIntervalSelect = document.getElementById("syncIntervalSelect");
 
       if (
         result.syncIntervalMinutes !== undefined &&
@@ -459,6 +457,30 @@ function setupEventListeners() {
     opt2d: browser.i18n.getMessage("options_sub_2d"),
     opt1w: browser.i18n.getMessage("options_sub_1w"),
     opt1m: browser.i18n.getMessage("options_sub_1m"),
+
+    options_integrations: browser.i18n.getMessage("options_integrations"),
+    int_openlapis_exp: browser.i18n.getMessage("int_openlapis_exp"),
+    int_action_documentize: browser.i18n.getMessage("int_action_documentize"),
+    int_action_send_details: browser.i18n.getMessage("int_action_send_details"),
+    int_action_summarize_llm: browser.i18n.getMessage(
+      "int_action_summarize_llm",
+    ),
+    int_action_research_web: browser.i18n.getMessage("int_action_research_web"),
+    int_action_import_table: browser.i18n.getMessage("int_action_import_table"),
+    int_action_extract_authors: browser.i18n.getMessage(
+      "int_action_extract_authors",
+    ),
+    int_action_export_blocked_items: browser.i18n.getMessage(
+      "int_action_export_blocked_items",
+    ),
+    int_btn_push_sw: browser.i18n.getMessage("int_btn_push"),
+    int_btn_push_ss: browser.i18n.getMessage("int_btn_push"),
+    int_config_title: browser.i18n.getMessage("int_config_title"),
+    int_config_desktop: browser.i18n.getMessage("int_config_desktop"),
+    int_config_desktop_li1: browser.i18n.getMessage("int_config_desktop_li1"),
+    int_config_desktop_li2: browser.i18n.getMessage("int_config_desktop_li2"),
+    int_config_mobile: browser.i18n.getMessage("int_config_mobile"),
+    int_config_mobile_p: browser.i18n.getMessage("int_config_mobile_p"),
   };
 
   for (const [id, text] of Object.entries(translations)) {
@@ -632,13 +654,15 @@ function setupEventListeners() {
         ),
       ];
 
-      const granted = await requestPermissions({
-        origins: uniqueOrigins,
-      });
+      if (uniqueOrigins.length > 0) {
+        const granted = await requestPermissions({
+          origins: uniqueOrigins,
+        });
 
-      if (!granted) {
-        alert(i18n("alert_permission_denied"));
-        return;
+        if (!granted) {
+          alert(i18n("alert_permission_denied"));
+          return;
+        }
       }
     }
 
@@ -707,6 +731,107 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+
+  document.querySelectorAll(".int-group-header").forEach((header) => {
+    header.addEventListener("click", () => {
+      const content = header.nextElementSibling;
+      const isActive = header.classList.contains("active");
+      header.classList.toggle("active", !isActive);
+      content.style.display = isActive ? "none" : "block";
+    });
+  });
+
+  function buildPayload(appName, action) {
+    let source = {},
+      options = {};
+
+    if (appName === "SolidWriting") {
+      switch (action) {
+        case "documentize":
+          source = { type: "entry_text", content: "test1" };
+          options = { format: "markdown" };
+          break;
+        case "send_details":
+          source = {
+            type: "entry_details",
+            content: { id: "test1", title: "test2", author: "test3" },
+          };
+          options = { format: "json" };
+          break;
+        case "summarize_llm":
+          source = { type: "entry_text", content: "test2" };
+          options = { llm: true, thinking: true };
+          break;
+      }
+    } else if (appName === "SolidSheets") {
+      switch (action) {
+        case "import_table":
+          source = {
+            type: "csv_table",
+            content: "column1,column2,column3\ntest1,test2,test3",
+          };
+          options = { parse_headers: true };
+          break;
+        case "extract_authors":
+          source = {
+            type: "author_list",
+            content: ["test1", "test2", "test3"],
+          };
+          options = { deduplicate: true };
+          break;
+        case "export_blocked_items":
+          source = {
+            type: "local_blocklist",
+            content: {
+              users: ["test1", "test2"],
+              topics: ["test3"],
+              entries: ["test4"],
+            },
+          };
+          options = { format: "csv" };
+          break;
+      }
+    }
+    return { app: appName, action, source, options };
+  }
+
+  document.querySelectorAll(".int-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = btn.closest(".int-item");
+      const appName = btn.getAttribute("data-app");
+      const action =
+        item.querySelector(".int-action-select")?.value || "test_connection";
+      const payload = buildPayload(appName, action);
+
+      const originalBg = btn.style.background;
+      btn.style.background = "#e0ac00";
+
+      browser.runtime.sendNativeMessage(
+        "com.openlapis.connect",
+        payload,
+        (response) => {
+          const hasError =
+            browser.runtime.lastError || response?.status === "error";
+
+          if (browser.runtime.lastError) {
+            console.error(
+              "OpenLapis Error:",
+              browser.runtime.lastError.message,
+            );
+          } else {
+            console.log("OpenLapis:", response);
+          }
+
+          btn.style.background = hasError ? "#d9534f" : "#4caf50";
+
+          setTimeout(() => {
+            btn.style.background = originalBg || "";
+          }, 1000);
+        },
+      );
+    });
+  });
 
   setupToggle("hideBlockButtonsToggle", "hideBlockButtons", false);
   setupToggle("autoExpandToggle", "autoExpand", false);

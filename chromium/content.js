@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         uSozluk - block & tweaks for ekşi sözlük
 // @namespace    https://github.com/berkaygediz/uSozluk
-// @version      2.0.0.0
+// @version      2.5.0.0
 // @description  block users, topics & entries on ekşi sözlük. features auto-expand, image previews and interface customization.
 // @author       berkaygediz
 // @match        *://eksisozluk.com/*
@@ -438,231 +438,44 @@
   function getUnblockIconSVG() {
     return `<svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"></path></svg>`;
   }
-
   const styles = `
-    .block-x-btn {
-        cursor: pointer;
-        color: #999;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width:16px;
-        height:16px;
-        margin-left: 12px;
-        vertical-align: middle;
-        transition: color 0.2s;
-        user-select: none;
-        flex-shrink: 0;
-    }
+    .block-x-btn { cursor: pointer; color: #999; display: inline-flex; align-items: center; justify-content: center; width:16px; height:16px; margin-left: 12px; vertical-align: middle; transition: color 0.2s; user-select: none; flex-shrink: 0; }
     .block-x-btn:hover { color: #d32f2f; }
-
-    .block-x-btn svg {
-        width: 100%;
-        height: 100%;
-        fill: currentColor;
-        display: block;
-    }
-
-    .profile-block-status {
-        display: inline-flex;
-        align-items: center;
-        margin-left: 10px;
-        color: #fff;
-        font-weight: bold;
-        font-size: 11px;
-        background: #e53935;
-        padding: 3px 8px;
-        border-radius: 12px;
-        box-shadow: 0 2px 4px rgba(229, 57, 53, 0.3);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .unblock-profile-btn {
-        margin-left: 8px;
-        cursor: pointer;
-        color: #ffccbc;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 18px;
-        height: 18px;
-        background: rgba(0,0,0,0.2);
-        border-radius: 50%;
-        padding: 2px;
-        transition: background 0.2s;
-    }
+    .block-x-btn svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+    .profile-block-status { display: inline-flex; align-items: center; margin-left: 10px; color: #fff; font-weight: bold; font-size: 11px; background: #e53935; padding: 3px 8px; border-radius: 12px; box-shadow: 0 2px 4px rgba(229, 57, 53, 0.3); text-transform: uppercase; letter-spacing: 0.5px; }
+    .unblock-profile-btn { margin-left: 8px; cursor: pointer; color: #ffccbc; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: rgba(0,0,0,0.2); border-radius: 50%; padding: 2px; transition: background 0.2s; }
     .unblock-profile-btn:hover { background: rgba(0,0,0,0.4); color: #fff; }
     .unblock-profile-btn svg { width: 100%; height: 100%; fill: currentColor; display: block; }
-
-    .profile-block-btn {
-        display: inline-flex;
-        align-items: center;
-        margin-left: 10px;
-        color: #fff;
-        font-weight: bold;
-        font-size: 11px;
-        background: #333;
-        padding: 3px 8px;
-        border-radius: 12px;
-        cursor: pointer;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        transition: background 0.2s;
-    }
+    .profile-block-btn { display: inline-flex; align-items: center; margin-left: 10px; color: #fff; font-weight: bold; font-size: 11px; background: #333; padding: 3px 8px; border-radius: 12px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.2s; }
     .profile-block-btn:hover { background: #e53935; }
-
-    .topic-list > li {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
-    }
-
-    .topic-list li.blocked-item,
-    #entry-item-list li.blocked-item {
-        display: none !important;
-    }
-
-    .topic-list > li > a {
-        flex-grow: 1;
-        margin-right: 10px;
-        white-space: normal;
-    }
-
+    .topic-list > li { display: flex !important; justify-content: space-between !important; align-items: center !important; width: 100% !important; }
+    .topic-list li.blocked-item, #entry-item-list li.blocked-item { display: none !important; }
+    .topic-list > li > a { flex-grow: 1; margin-right: 10px; white-space: normal; }
     .topic-list > li .topic-block-btn { margin-left: 0; font-size: 16px; width: 20px; height: 20px; }
-    
     .feedback .block-x-btn { margin-left: 10px; }
     #entry-nick-container .block-x-btn { margin-left: 5px; }
-
-    .entry-gallery-top {
-        margin-bottom: 15px;
-        padding: 10px;
-        background: #f9f9f9;
-        border: 1px solid #eee;
-        border-radius: 5px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .entry-images-container {
-        display: flex;
-        overflow-x: auto;
-        gap: 8px;
-        width: 100%;
-        padding-bottom: 5px;
-    }
+    
+    .entry-gallery-top { margin-bottom: 15px; padding: 10px; background: #f9f9f9; border: 1px solid #eee; border-radius: 5px; display: flex; flex-direction: column; gap: 10px; }
+    .entry-images-container { display: flex; overflow-x: auto; gap: 8px; width: 100%; padding-bottom: 5px; }
     .entry-images-container::-webkit-scrollbar { height: 6px; background: #e0e0e0; border-radius: 4px; }
     .entry-images-container:hover::-webkit-scrollbar { background: #d0d0d0; }
-
-    .gallery-thumb {
-        flex-shrink: 0;
-        width: 80px;
-        height: 80px;
-        object-fit: cover;
-        border-radius: 4px;
-        cursor: pointer;
-        border: 2px solid transparent;
-        transition: border-color 0.2s;
-        background: #eee;
-    }
+    .gallery-thumb { flex-shrink: 0; width: 80px; height: 80px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; background: #eee; }
     .gallery-thumb:hover { border-color: #81c784; }
-
-    .entry-link-strip {
-        display: flex;
-        overflow-x: auto;
-        gap: 8px;
-        width: 100%;
-        padding-bottom: 5px;
-    }
+    .entry-link-strip { display: flex; overflow-x: auto; gap: 8px; width: 100%; padding-bottom: 5px; }
     .entry-link-strip::-webkit-scrollbar { height: 8px; background: #e0e0e0; border-radius: 4px; }
     .entry-link-strip:hover::-webkit-scrollbar { background: #d0d0d0; }
-
-    .link-chip {
-        flex-shrink: 0;
-        display: inline-flex;
-        align-items: center;
-        background: #e0e0e0;
-        color: #333;
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 12px;
-        white-space: nowrap;
-        text-decoration: none !important;
-        font-weight: 500;
-        border: 1px solid #d6d6d6;
-        transition: background 0.2s, border-color 0.2s;
-    }
-    .link-chip:hover {
-        background: #e0e7ff;
-        color: #4338ca;
-        border-color: #c7d2fe;
-    }
-
-    #eksi-lightbox {
-        display: none;
-        position: fixed;
-        z-index: 9999;
-        left: 0; top: 0;
-        width: 100%; height: 100%;
-        background-color: rgba(0,0,0,0.9);
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        cursor: default;
-    }
-
-    #lightbox-content {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    #lightbox-img {
-        max-width: 95%;
-        max-height: 90%;
-        object-fit: contain;
-        box-shadow: 0 0 20px rgba(0,0,0,0.5);
-        background: #000;
-    }
-
-    .lightbox-nav {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        background: rgba(255,255,255,0.2);
-        color: white;
-        border: none;
-        font-size: 40px;
-        padding: 20px 30px;
-        cursor: pointer;
-        user-select: none;
-        transition: background 0.3s;
-    }
+    .link-chip { flex-shrink: 0; display: inline-flex; align-items: center; background: #e0e0e0; color: #333; padding: 4px 10px; border-radius: 20px; font-size: 12px; white-space: nowrap; text-decoration: none !important; font-weight: 500; border: 1px solid #d6d6d6; transition: background 0.2s, border-color 0.2s; }
+    .link-chip:hover { background: #e0e7ff; color: #4338ca; border-color: #c7d2fe; }
+    
+    #eksi-lightbox { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.9); flex-direction: column; align-items: center; justify-content: center; cursor: default; }
+    #lightbox-content { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    #lightbox-img { max-width: 95%; max-height: 90%; object-fit: contain; box-shadow: 0 0 20px rgba(0,0,0,0.5); background: #000; }
+    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.2); color: white; border: none; font-size: 40px; padding: 20px 30px; cursor: pointer; user-select: none; transition: background 0.3s; }
     .lightbox-nav:hover { background: rgba(255,255,255,0.4); }
     .lightbox-prev { left: 10px; }
     .lightbox-next { right: 10px; }
-
-    .lightbox-close {
-        position: absolute;
-        top: 20px;
-        right: 30px;
-        color: #f1f1f1;
-        font-size: 40px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .lightbox-counter {
-        position: absolute;
-        bottom: 20px;
-        color: #ccc;
-        font-size: 16px;
-    }
+    .lightbox-close { position: absolute; top: 20px; right: 30px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; }
+    .lightbox-counter { position: absolute; bottom: 20px; color: #ccc; font-size: 16px; }
   `;
 
   let currentImages = [];
@@ -844,7 +657,6 @@
   async function processTopic(li) {
     try {
       if (!li) return;
-      if (li.querySelector(".topic-block-btn")) return;
 
       const link = li.querySelector("a");
       if (!link) return;
@@ -856,28 +668,38 @@
       }
 
       const blockedTopics = await getBlockedTopics();
+      const settings = await getSettings();
+      const existingBtn = li.querySelector(".topic-block-btn");
 
-      if (blockedTopics.has(topicTitle)) {
-        li.classList.add("blocked-item");
+      if (settings.enabled) {
+        if (blockedTopics.has(topicTitle)) {
+          li.classList.add("blocked-item");
+        } else {
+          li.classList.remove("blocked-item");
+        }
+
+        if (!settings.hideBlockButtons) {
+          if (!existingBtn) {
+            const btn = document.createElement("span");
+            btn.className = "topic-block-btn block-x-btn";
+            btn.innerHTML = getCloseIconSVG();
+            btn.title = i18n("btn_block_topic");
+            btn.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              blockTopic(topicTitle);
+              li.classList.add("blocked-item");
+              showToast(`${i18n("alert_topic_blocked")}: ${topicTitle}`);
+            };
+            li.appendChild(btn);
+          }
+        } else {
+          if (existingBtn) existingBtn.remove();
+        }
       } else {
         li.classList.remove("blocked-item");
+        if (existingBtn) existingBtn.remove();
       }
-
-      const settings = await getSettings();
-      if (settings.hideBlockButtons) return;
-
-      const btn = document.createElement("span");
-      btn.className = "topic-block-btn block-x-btn";
-      btn.innerHTML = getCloseIconSVG();
-      btn.title = i18n("btn_block_topic");
-      btn.onclick = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        blockTopic(topicTitle);
-        li.classList.add("blocked-item");
-        showToast(`${i18n("alert_topic_blocked")}: ${topicTitle}`);
-      };
-      li.appendChild(btn);
     } catch (e) {
       console.error("uSozluk:", e);
     }
@@ -889,59 +711,84 @@
 
       const entryId = entry.getAttribute("data-id");
       const author = entry.getAttribute("data-author");
-
-      const blockedEntries = await getBlockedEntries();
-      const blockedUsers = await getBlockedUsers();
       const settings = await getSettings();
 
-      if (blockedEntries.has(entryId) || blockedUsers.has(author)) {
-        entry.classList.add("blocked-item");
-        return;
-      } else {
-        entry.classList.remove("blocked-item");
-      }
+      const feedbackDiv = entry.querySelector(".feedback");
+      const nickContainer = entry.querySelector("#entry-nick-container");
 
-      if (!settings.hideBlockButtons) {
-        const feedbackDiv = entry.querySelector(".feedback");
-        const otherDiv = entry.querySelector(".other");
+      if (settings.enabled) {
+        const blockedEntries = await getBlockedEntries();
+        const blockedUsers = await getBlockedUsers();
 
-        if (feedbackDiv && !feedbackDiv.querySelector(".entry-block-btn")) {
-          const entryBtn = document.createElement("span");
-          entryBtn.className = "entry-block-btn block-x-btn";
-          entryBtn.innerHTML = getCloseIconSVG();
-          entryBtn.title = i18n("btn_block_entry");
-          entryBtn.onclick = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            blockEntry(entryId);
-            entry.classList.add("blocked-item");
-            showToast(i18n("alert_entry_blocked"));
-          };
-
-          if (otherDiv && otherDiv.nextSibling) {
-            feedbackDiv.insertBefore(entryBtn, otherDiv.nextSibling);
-          } else {
-            feedbackDiv.appendChild(entryBtn);
-          }
+        if (blockedEntries.has(entryId) || blockedUsers.has(author)) {
+          entry.classList.add("blocked-item");
+          return;
+        } else {
+          entry.classList.remove("blocked-item");
         }
 
-        const nickContainer = entry.querySelector("#entry-nick-container");
-        if (nickContainer && !nickContainer.querySelector(".user-block-btn")) {
-          const userBtn = document.createElement("span");
-          userBtn.className = "user-block-btn block-x-btn";
-          userBtn.innerHTML = getCloseIconSVG();
-          userBtn.title = i18n("btn_block_user");
-          userBtn.onclick = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            blockUser(author);
-            showToast(`${i18n("alert_user_blocked")}: ${author}`);
-            document
-              .querySelectorAll(`li[data-author="${author}"]`)
-              .forEach((el) => el.classList.add("blocked-item"));
-            processProfilePage();
-          };
-          nickContainer.appendChild(userBtn);
+        if (!settings.hideBlockButtons) {
+          const otherDiv = entry.querySelector(".other");
+
+          if (feedbackDiv && !feedbackDiv.querySelector(".entry-block-btn")) {
+            const entryBtn = document.createElement("span");
+            entryBtn.className = "entry-block-btn block-x-btn";
+            entryBtn.innerHTML = getCloseIconSVG();
+            entryBtn.title = i18n("btn_block_entry");
+            entryBtn.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              blockEntry(entryId);
+              entry.classList.add("blocked-item");
+              showToast(i18n("alert_entry_blocked"));
+            };
+
+            if (otherDiv && otherDiv.nextSibling) {
+              feedbackDiv.insertBefore(entryBtn, otherDiv.nextSibling);
+            } else {
+              feedbackDiv.appendChild(entryBtn);
+            }
+          }
+
+          if (
+            nickContainer &&
+            !nickContainer.querySelector(".user-block-btn")
+          ) {
+            const userBtn = document.createElement("span");
+            userBtn.className = "user-block-btn block-x-btn";
+            userBtn.innerHTML = getCloseIconSVG();
+            userBtn.title = i18n("btn_block_user");
+            userBtn.onclick = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              blockUser(author);
+              showToast(`${i18n("alert_user_blocked")}: ${author}`);
+              document
+                .querySelectorAll(`li[data-author="${author}"]`)
+                .forEach((el) => el.classList.add("blocked-item"));
+              processProfilePage();
+            };
+            nickContainer.appendChild(userBtn);
+          }
+        } else {
+          if (feedbackDiv) {
+            const entryBtn = feedbackDiv.querySelector(".entry-block-btn");
+            if (entryBtn) entryBtn.remove();
+          }
+          if (nickContainer) {
+            const userBtn = nickContainer.querySelector(".user-block-btn");
+            if (userBtn) userBtn.remove();
+          }
+        }
+      } else {
+        entry.classList.remove("blocked-item");
+        if (feedbackDiv) {
+          const entryBtn = feedbackDiv.querySelector(".entry-block-btn");
+          if (entryBtn) entryBtn.remove();
+        }
+        if (nickContainer) {
+          const userBtn = nickContainer.querySelector(".user-block-btn");
+          if (userBtn) userBtn.remove();
         }
       }
 
@@ -960,15 +807,21 @@
 
       const nick = profileTitle.getAttribute("data-nick");
       const parentDiv = profileTitle.parentElement;
-
-      const blockedUsers = await getBlockedUsers();
-
-      const isBlocked = blockedUsers.has(nick);
+      const settings = await getSettings();
 
       const existingStatus = document.getElementById(
         "eksi-profile-block-status",
       );
       const existingBtn = document.getElementById("eksi-profile-block-btn");
+
+      if (!settings.enabled) {
+        if (existingStatus) existingStatus.remove();
+        if (existingBtn) existingBtn.remove();
+        return;
+      }
+
+      const blockedUsers = await getBlockedUsers();
+      const isBlocked = blockedUsers.has(nick);
 
       if (isBlocked) {
         if (existingBtn) existingBtn.remove();
@@ -1020,38 +873,47 @@
     }
   }
 
-  function clickReadMoreButtonsInScope(node) {
-    const buttons = node.querySelectorAll
-      ? node.querySelectorAll(".read-more-link-wrapper a")
-      : [];
-    buttons.forEach((btn) => btn.click());
+  let autoExpandStyleElement = null;
 
-    if (node.classList && node.classList.contains("read-more-link-wrapper")) {
-      const a = node.querySelector("a");
-      if (a) a.click();
+  function applyAutoExpandCSS(isEnabled) {
+    if (isEnabled) {
+      if (!autoExpandStyleElement) {
+        autoExpandStyleElement = document.createElement("style");
+        autoExpandStyleElement.id = "eksi-auto-expand-style";
+        document.head.appendChild(autoExpandStyleElement);
+      }
+      autoExpandStyleElement.textContent = `
+        #entry-item-list .content, 
+        #pinned-entry .content {
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .read-more-link-wrapper {
+          display: none !important;
+        }
+      `;
+    } else {
+      if (autoExpandStyleElement) {
+        autoExpandStyleElement.remove();
+        autoExpandStyleElement = null;
+      }
     }
-  }
-
-  function clickReadMoreButtons() {
-    const buttons = document.querySelectorAll(".read-more-link-wrapper a");
-    buttons.forEach((btn) => btn.click());
   }
 
   let observer = null;
 
   async function startProcessing() {
     const settings = await getSettings();
-    if (!settings.enabled) return;
 
     const listItems = document.querySelectorAll(".topic-list > li");
     listItems.forEach((li) => processTopic(li));
 
+    processProfilePage();
+
     const entries = document.querySelectorAll("li#entry-item");
     entries.forEach((entry) => processEntry(entry));
 
-    if (settings.autoExpand) clickReadMoreButtons();
-
-    processProfilePage();
+    applyAutoExpandCSS(settings.autoExpand);
   }
 
   function startObserver() {
@@ -1059,7 +921,6 @@
 
     observer = new MutationObserver(async (mutations) => {
       const settings = await getSettings();
-      if (!settings.enabled) return;
 
       for (const mutation of mutations) {
         for (const node of mutation.addedNodes) {
@@ -1101,6 +962,7 @@
           }
         }
       }
+
       processProfilePage();
     });
 
@@ -1141,31 +1003,20 @@
 
       initLightbox();
 
-      const settings = await getSettings();
-      if (settings.enabled) {
-        await startProcessing();
-        startObserver();
-      }
+      await startProcessing();
+      startObserver();
 
       chrome.storage.onChanged.addListener((changes, areaName) => {
         if (areaName === "local") {
-          if ("enabled" in changes) {
-            const newValue = changes.enabled.newValue;
-            if (newValue) {
-              startProcessing();
-              startObserver();
-            } else {
-              stopObserver();
-              document
-                .querySelectorAll(".blocked-item")
-                .forEach((el) => el.classList.remove("blocked-item"));
-            }
-          }
-          if ("hideBlockButtons" in changes || "autoImages" in changes) {
+          if (
+            "enabled" in changes ||
+            "hideBlockButtons" in changes ||
+            "autoImages" in changes
+          ) {
             startProcessing();
           }
-          if ("autoExpand" in changes && changes.autoExpand.newValue === true) {
-            clickReadMoreButtons();
+          if ("autoExpand" in changes) {
+            applyAutoExpandCSS(changes.autoExpand.newValue);
           }
         }
       });

@@ -8,20 +8,25 @@ browser.storage.local.get(["syncIntervalMinutes"], (data) => {
 browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
   try {
     if (request.action === "fetchUrl") {
-      const url = request.url;
+      let url = request.url;
+
+      if (url.includes("soz.lk/i/")) {
+        url = url.replace("soz.lk/i/", "eksisozluk.com/img/");
+      }
+
       fetch(url, {
         method: "GET",
         redirect: "follow",
         headers: {
-          Accept:
-            "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-          "User-Agent": navigator.userAgent,
+          Accept: "*/*",
         },
       })
         .then(async (response) => {
           const finalUrl = response.url;
           const contentType = response.headers.get("content-type");
+
           if (contentType?.startsWith("image/")) return { imageUrl: finalUrl };
+
           if (contentType?.includes("text/html")) {
             const text = await response.text();
             const ogMatch = text.match(
@@ -33,8 +38,10 @@ browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
             );
             if (linkMatch?.[1]) return { imageUrl: linkMatch[1] };
           }
+
           if (finalUrl !== url && /\.(jpeg|jpg|gif|png|webp)$/i.test(finalUrl))
             return { imageUrl: finalUrl };
+
           return { imageUrl: null };
         })
         .then(sendResponse)
@@ -70,13 +77,13 @@ browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
     }
 
     if (request.action === "getNextSyncTime") {
-      if (syncIntervalTimer) {
-        const now = Date.now();
-        const intervalMs = getCurrentIntervalMs();
-        sendResponse({ nextSync: now + intervalMs });
-      } else {
-        sendResponse({ nextSync: null });
-      }
+      browser.alarms.get("syncRemoteLists").then((alarm) => {
+        if (alarm) {
+          sendResponse({ nextSync: alarm.scheduledTime });
+        } else {
+          sendResponse({ nextSync: null });
+        }
+      });
       return true;
     }
   } catch (e) {
@@ -85,27 +92,46 @@ browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
+browser.runtime.onStartup.addListener(() => {
+  browser.storage.local.get(["syncIntervalMinutes"], (data) => {
+    const interval = data.syncIntervalMinutes || 1440;
+    setupSyncInterval(interval);
+    setTimeout(() => syncAllLists(), 3000);
+  });
+});
+
+browser.runtime.onInstalled.addListener((details) => {
+  if (details.reason === "install" || details.reason === "update") {
+    setTimeout(() => syncAllLists(), 5000);
+  }
+});
+
 function setupSyncInterval(intervalMinutes) {
   if (syncIntervalTimer) {
     clearInterval(syncIntervalTimer);
     syncIntervalTimer = null;
   }
-
   browser.alarms.clear("syncRemoteLists");
 
-  const intervalMs = intervalMinutes * 60 * 1000;
-
   if (intervalMinutes < 1) {
+    const intervalMs = intervalMinutes * 60 * 1000;
     syncIntervalTimer = setInterval(() => {
       syncAllLists();
     }, intervalMs);
+
+    browser.alarms.create("syncRemoteLists", {
+      periodInMinutes: 1,
+      delayInMinutes: 1,
+    });
 
     setTimeout(() => syncAllLists(), 5000);
   } else {
     browser.alarms.create("syncRemoteLists", {
       periodInMinutes: Math.ceil(intervalMinutes),
-      delayInMinutes: Math.ceil(intervalMinutes),
+      delayInMinutes: 1,
     });
+
+    setTimeout(() => syncAllLists(), 5000);
   }
 
   browser.storage.local.set({
@@ -114,9 +140,11 @@ function setupSyncInterval(intervalMinutes) {
   });
 }
 
-function getCurrentIntervalMs() {
-  return 60000;
-}
+browser.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === "syncRemoteLists") {
+    syncAllLists();
+  }
+});
 
 async function syncSingleList(targetUrl) {
   const { remoteSubscriptions } = await browser.storage.local.get(
@@ -132,24 +160,29 @@ async function syncSingleList(targetUrl) {
       headers: {
         Accept: "application/json, text/plain, */*",
         "Cache-Control": "no-cache",
+        Pragma: "no-cache",
       },
+      cache: "no-store",
     });
 
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
 
     const data = await res.json();
-    if (!Array.isArray(data)) throw new Error("JSON bir dizi değil (array)");
+    if (!Array.isArray(data)) throw new Error("JSON is not an array");
 
     subs[subIndex].data = data;
     subs[subIndex].lastSync = Date.now();
     subs[subIndex].count = data.length;
     await browser.storage.local.set({ remoteSubscriptions: subs });
 
+    console.log(`UPDATED: ${subs[subIndex].url?.slice(-40)} - ${data.length}`);
     return true;
   } catch (e) {
+    console.error(`ERROR: ${targetUrl}`, e);
     return false;
   }
 }
+
 async function syncAllLists() {
   const { remoteSubscriptions } = await browser.storage.local.get(
     "remoteSubscriptions",
@@ -158,7 +191,7 @@ async function syncAllLists() {
   if (!remoteSubscriptions || remoteSubscriptions.length === 0) {
     return {
       success: true,
-      message: "Boş liste",
+      message: "Empty list",
       total: 0,
       successCount: 0,
       failCount: 0,
@@ -183,15 +216,9 @@ async function syncAllLists() {
 
   return {
     success: true,
-    message: `${successCount}/${remoteSubscriptions.length} liste güncellendi`,
+    message: `${successCount}/${remoteSubscriptions.length} lists updated`,
     total: remoteSubscriptions.length,
     successCount,
     failCount,
   };
 }
-
-browser.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === "syncRemoteLists") {
-    syncAllLists();
-  }
-});

@@ -115,7 +115,7 @@ function setupSyncInterval(intervalMinutes) {
 }
 
 function getCurrentIntervalMs() {
-  return 60000; 
+  return 60000;
 }
 
 async function syncSingleList(targetUrl) {
@@ -138,7 +138,7 @@ async function syncSingleList(targetUrl) {
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
 
     const data = await res.json();
-    if (!Array.isArray(data)) throw new Error("JSON bir dizi değil (array)");
+    if (!Array.isArray(data)) throw new Error("JSON is not an array");
 
     subs[subIndex].data = data;
     subs[subIndex].lastSync = Date.now();
@@ -158,7 +158,7 @@ async function syncAllLists() {
   if (!remoteSubscriptions || remoteSubscriptions.length === 0) {
     return {
       success: true,
-      message: "Boş liste",
+      message: "Empty list",
       total: 0,
       successCount: 0,
       failCount: 0,
@@ -183,7 +183,7 @@ async function syncAllLists() {
 
   return {
     success: true,
-    message: `${successCount}/${remoteSubscriptions.length} liste güncellendi`,
+    message: `${successCount}/${remoteSubscriptions.length} lists updated`,
     total: remoteSubscriptions.length,
     successCount,
     failCount,

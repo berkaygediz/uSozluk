@@ -63,25 +63,25 @@
         "message": "anzeigen"
     },
     "options_export": {
-        "message": "📤 exportieren"
+        "message": "exportieren"
     },
     "options_import": {
-        "message": "📥 importieren"
+        "message": "importieren"
     },
     "options_clear_all": {
-        "message": "🧹 alle löschen"
+        "message": "alle löschen"
     },
     "options_refresh": {
-        "message": "🔄 aktualisieren"
+        "message": "aktualisieren"
     },
     "options_add_user": {
-        "message": "➕ Benutzer hinzufügen"
+        "message": "Benutzer hinzufügen"
     },
     "options_add_topic": {
-        "message": "➕ Thema hinzufügen"
+        "message": "Thema hinzufügen"
     },
     "options_add_entry": {
-        "message": "➕ Eintrag hinzufügen"
+        "message": "Eintrag hinzufügen"
     },
     "options_customization": {
         "message": "Anpassung"
@@ -217,5 +217,53 @@
     },
     "error_loading_suggestions": {
         "message": "Fehler beim Laden der Vorschläge:"
+    },
+    "options_integrations": {
+        "message": "Integrationen"
+    },
+    "int_openlapis_exp": {
+        "message": "OpenLapis"
+    },
+    "int_action_documentize": {
+        "message": "dokumentieren"
+    },
+    "int_action_send_details": {
+        "message": "details senden"
+    },
+    "int_action_summarize_llm": {
+        "message": "zusammenfassen (llm)"
+    },
+    "int_action_research_web": {
+        "message": "recherchieren (web+llm)"
+    },
+    "int_action_import_table": {
+        "message": "tabelle importieren"
+    },
+    "int_action_extract_authors": {
+        "message": "autoren auflisten"
+    },
+    "int_action_export_blocked_items": {
+        "message": "blockierte elemente exportieren"
+    },
+    "int_btn_push": {
+        "message": "senden"
+    },
+    "int_config_title": {
+        "message": "Konfiguration"
+    },
+    "int_config_desktop": {
+        "message": "Desktop"
+    },
+    "int_config_desktop_li1": {
+        "message": "neueste version der apps muss installiert sein"
+    },
+    "int_config_desktop_li2": {
+        "message": "native-messaging-host muss registriert sein"
+    },
+    "int_config_mobile": {
+        "message": "Mobil"
+    },
+    "int_config_mobile_p": {
+        "message": "- OpenLapis Connect App kommt bald."
     }
 }

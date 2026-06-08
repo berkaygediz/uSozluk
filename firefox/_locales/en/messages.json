@@ -63,25 +63,25 @@
         "message": "show"
     },
     "options_export": {
-        "message": "📤 export"
+        "message": "export"
     },
     "options_import": {
-        "message": "📥 import"
+        "message": "import"
     },
     "options_clear_all": {
-        "message": "🧹 clear all"
+        "message": "clear all"
     },
     "options_refresh": {
-        "message": "🔄 refresh"
+        "message": "refresh"
     },
     "options_add_user": {
-        "message": "➕ add user"
+        "message": "add user"
     },
     "options_add_topic": {
-        "message": "➕ add topic"
+        "message": "add topic"
     },
     "options_add_entry": {
-        "message": "➕ add entry"
+        "message": "add entry"
     },
     "options_customization": {
         "message": "Customization"
@@ -217,5 +217,53 @@
     },
     "error_loading_suggestions": {
         "message": "error loading suggestions:"
+    },
+    "options_integrations": {
+        "message": "Integrations"
+    },
+    "int_openlapis_exp": {
+        "message": "OpenLapis"
+    },
+    "int_action_documentize": {
+        "message": "documentize"
+    },
+    "int_action_send_details": {
+        "message": "send details"
+    },
+    "int_action_summarize_llm": {
+        "message": "summarize (llm)"
+    },
+    "int_action_research_web": {
+        "message": "research (web+llm)"
+    },
+    "int_action_import_table": {
+        "message": "import table"
+    },
+    "int_action_extract_authors": {
+        "message": "list authors"
+    },
+    "int_action_export_blocked_items": {
+        "message": "export blocked items"
+    },
+    "int_btn_push": {
+        "message": "push"
+    },
+    "int_config_title": {
+        "message": "Configuration"
+    },
+    "int_config_desktop": {
+        "message": "Desktop"
+    },
+    "int_config_desktop_li1": {
+        "message": "latest version apps must be installed"
+    },
+    "int_config_desktop_li2": {
+        "message": "native messaging host must be registered"
+    },
+    "int_config_mobile": {
+        "message": "Mobile"
+    },
+    "int_config_mobile_p": {
+        "message": "- OpenLapis Connect app coming soon."
     }
 }

@@ -63,25 +63,25 @@
         "message": "göster"
     },
     "options_export": {
-        "message": "📤 dışa aktar"
+        "message": "dışa aktar"
     },
     "options_import": {
-        "message": "📥 içe aktar"
+        "message": "içe aktar"
     },
     "options_clear_all": {
-        "message": "🧹 tümünü temizle"
+        "message": "tümünü temizle"
     },
     "options_refresh": {
-        "message": "🔄 yenile"
+        "message": "yenile"
     },
     "options_add_user": {
-        "message": "➕ kullanıcı ekle"
+        "message": "kullanıcı ekle"
     },
     "options_add_topic": {
-        "message": "➕ başlık ekle"
+        "message": "başlık ekle"
     },
     "options_add_entry": {
-        "message": "➕ entry ekle"
+        "message": "entry ekle"
     },
     "options_customization": {
         "message": "Özelleştirme"
@@ -217,5 +217,53 @@
     },
     "error_loading_suggestions": {
         "message": "öneriler yüklenirken hata:"
+    },
+    "options_integrations": {
+        "message": "Entegrasyonlar"
+    },
+    "int_openlapis_exp": {
+        "message": "OpenLapis"
+    },
+    "int_action_documentize": {
+        "message": "belgele"
+    },
+    "int_action_send_details": {
+        "message": "detayları gönder"
+    },
+    "int_action_summarize_llm": {
+        "message": "özetle (llm)"
+    },
+    "int_action_research_web": {
+        "message": "araştır (web+llm)"
+    },
+    "int_action_import_table": {
+        "message": "tabloyu içe aktar"
+    },
+    "int_action_extract_authors": {
+        "message": "yazarları listele"
+    },
+    "int_action_export_blocked_items": {
+        "message": "engellenen öğeleri dışa aktar"
+    },
+    "int_btn_push": {
+        "message": "gönder"
+    },
+    "int_config_title": {
+        "message": "Yapılandırma"
+    },
+    "int_config_desktop": {
+        "message": "Masaüstü"
+    },
+    "int_config_desktop_li1": {
+        "message": "en son sürüm uygulamalar yüklü olmalı"
+    },
+    "int_config_desktop_li2": {
+        "message": "native messaging host kayıtlı olmalı"
+    },
+    "int_config_mobile": {
+        "message": "Mobil"
+    },
+    "int_config_mobile_p": {
+        "message": "- OpenLapis Connect uygulaması yakında."
     }
 }
