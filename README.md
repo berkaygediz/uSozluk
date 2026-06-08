@@ -29,6 +29,7 @@ With uSozluk, you can block users, titles, and entries, view images within entri
 - **Instant Feedback:** Toast notifications for block/unblock actions.
 - **Real-Time Updates:** Applies changes instantly without page refreshes.
 - **Customizable Interface:** Toggle features from the popup or options page.
+- **OpenLapis Integration:** Send entry data and blocklists to SolidWriting and SolidSheets via native messaging.
 - **Local & Private:** Runs locally on Ekşi Sözlük domains; no tracking, servers, or ads.
 
 ## Disclaimer
