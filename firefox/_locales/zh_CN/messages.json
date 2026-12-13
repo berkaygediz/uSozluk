@@ -1,0 +1,395 @@
+{
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "在 ekşi sözlük 上屏蔽用户、主题和条目。自动展开内容、显示链接图片和高级界面设置。"
+  },
+  "btn_block_user": {
+    "message": "屏蔽此用户"
+  },
+  "btn_block_topic": {
+    "message": "隐藏此主题"
+  },
+  "btn_block_entry": {
+    "message": "隐藏此条目"
+  },
+  "btn_unblock": {
+    "message": "取消屏蔽"
+  },
+  "alert_user_blocked": {
+    "message": "已屏蔽用户"
+  },
+  "status_blocked": {
+    "message": "已屏蔽"
+  },
+  "tweak_auto_expand": {
+    "message": "自动展开内容"
+  },
+  "tweak_auto_images": {
+    "message": "显示链接中的图片"
+  },
+  "popup_filtering": {
+    "message": "过滤"
+  },
+  "popup_users": {
+    "message": "用户"
+  },
+  "popup_topics": {
+    "message": "主题"
+  },
+  "popup_entries": {
+    "message": "条目"
+  },
+  "popup_open_options": {
+    "message": "选项"
+  },
+  "options_blocked_users": {
+    "message": "已屏蔽用户"
+  },
+  "options_blocked_topics": {
+    "message": "已屏蔽主题"
+  },
+  "options_blocked_entries": {
+    "message": "已屏蔽条目"
+  },
+  "options_show": {
+    "message": "显示"
+  },
+  "options_export": {
+    "message": "导出"
+  },
+  "options_import": {
+    "message": "导入"
+  },
+  "options_clear_all": {
+    "message": "全部清除"
+  },
+  "options_refresh": {
+    "message": "刷新"
+  },
+  "options_add_user": {
+    "message": "添加用户"
+  },
+  "options_add_topic": {
+    "message": "添加主题"
+  },
+  "options_add_entry": {
+    "message": "添加条目"
+  },
+  "options_customization": {
+    "message": "自定义"
+  },
+  "options_hide_block_buttons": {
+    "message": "隐藏屏蔽按钮"
+  },
+  "alert_topic_blocked": {
+    "message": "主题已屏蔽"
+  },
+  "alert_entry_blocked": {
+    "message": "条目已屏蔽"
+  },
+  "alert_user_unblocked": {
+    "message": "用户已取消屏蔽"
+  },
+  "btn_block": {
+    "message": "屏蔽"
+  },
+  "alert_duplicate_item": {
+    "message": "该项目已在列表中。"
+  },
+  "alert_import_success": {
+    "message": "导入成功！"
+  },
+  "alert_import_invalid": {
+    "message": "无效的 json 文件。"
+  },
+  "confirm_clear": {
+    "message": "确定要删除所有项目吗？"
+  },
+  "placeholder_user": {
+    "message": "用户名"
+  },
+  "placeholder_topic": {
+    "message": "主题名称"
+  },
+  "placeholder_entry": {
+    "message": "条目 id"
+  },
+  "options_subscriptions": {
+    "message": "订阅"
+  },
+  "placeholder_remote_url": {
+    "message": "远程列表 URL (JSON)"
+  },
+  "options_sub_add": {
+    "message": "添加"
+  },
+  "options_sub_interval": {
+    "message": "同步间隔："
+  },
+  "options_sub_6h": {
+    "message": "6 小时"
+  },
+  "options_sub_12h": {
+    "message": "12 小时"
+  },
+  "options_sub_1d": {
+    "message": "1 天"
+  },
+  "options_sub_2d": {
+    "message": "2 天"
+  },
+  "options_sub_1w": {
+    "message": "1 周"
+  },
+  "options_sub_1m": {
+    "message": "1 个月"
+  },
+  "options_sub_update_all": {
+    "message": "全部更新"
+  },
+  "options_sub_updating": {
+    "message": "同步中..."
+  },
+  "options_sub_updated": {
+    "message": "完成！"
+  },
+  "options_sub_update_error": {
+    "message": "错误！"
+  },
+  "alert_duplicate_url": {
+    "message": "此 URL 已存在。"
+  },
+  "alert_permission_denied": {
+    "message": "此 URL 的访问权限被拒绝。"
+  },
+  "alert_invalid_url": {
+    "message": "无效的 URL 格式。"
+  },
+  "time_never": {
+    "message": "从不"
+  },
+  "time_just_now": {
+    "message": "刚刚"
+  },
+  "time_minutes_ago": {
+    "message": "$1 分钟前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "$1 小时前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_days_ago": {
+    "message": "$1 天前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "meta_updated": {
+    "message": "更新于："
+  },
+  "meta_items": {
+    "message": "项目："
+  },
+  "btn_open_url": {
+    "message": "打开 URL"
+  },
+  "btn_update_now": {
+    "message": "立即更新"
+  },
+  "btn_remove": {
+    "message": "移除"
+  },
+  "options_add_all": {
+    "message": "全部添加"
+  },
+  "suggestion_missing_items": {
+    "message": "预加载列表中缺少的项目："
+  },
+  "suggestion_items_count": {
+    "message": " 个项目。"
+  },
+  "options_integrations": {
+    "message": "集成"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "推送"
+  },
+  "int_btn_mobile": {
+    "message": "发送（移动端）"
+  },
+  "int_config_title": {
+    "message": "配置"
+  },
+  "int_config_desktop": {
+    "message": "桌面端"
+  },
+  "int_config_desktop_li1": {
+    "message": "在此电脑上安装 Meshranium Connect"
+  },
+  "int_config_desktop_li2": {
+    "message": "启动并保持在系统托盘"
+  },
+  "int_config_desktop_li3": {
+    "message": "此扩展会自动连接"
+  },
+  "int_config_mobile": {
+    "message": "移动端"
+  },
+  "int_config_mobile_p": {
+    "message": "在手机上安装 Meshranium Mobile"
+  },
+  "int_config_mobile_li2": {
+    "message": "使用 Meshranium Connect 的代码配对一次"
+  },
+  "dialog_confirm": {
+    "message": "确认"
+  },
+  "dialog_cancel": {
+    "message": "取消"
+  },
+  "int_status_connected": {
+    "message": "已连接 Meshranium Connect。"
+  },
+  "int_status_mobile": {
+    "message": "移动端传输已就绪。"
+  },
+  "int_state_checking": {
+    "message": "正在检查..."
+  },
+  "int_state_online": {
+    "message": "已连接"
+  },
+  "int_state_offline": {
+    "message": "未连接"
+  },
+  "int_state_disabled": {
+    "message": "已关闭"
+  },
+  "int_status_no_permission": {
+    "message": "未授予本机消息传递权限。"
+  },
+  "int_status_host_missing": {
+    "message": "本机宿主未安装或未授权。"
+  },
+  "int_export_entries": {
+    "message": "导出条目"
+  },
+  "int_export_wordlists": {
+    "message": "导出单词列表"
+  },
+  "int_status_app_not_running": {
+    "message": "目标应用未运行。"
+  },
+  "int_no_entries": {
+    "message": "没有打开的 ekşi sözlük 标签页。"
+  },
+  "int_soon": {
+    "message": "即将推出"
+  },
+  "int_action_share_word": {
+    "message": "分享条目"
+  },
+  "int_action_wordlists_table": {
+    "message": "单词列表（表格）"
+  },
+  "options_block_button_mode": {
+    "message": "屏蔽按钮"
+  },
+  "options_show_blocked": {
+    "message": "显示已屏蔽项目"
+  },
+  "block_mode_always": {
+    "message": "始终"
+  },
+  "block_mode_hover": {
+    "message": "悬停时"
+  },
+  "block_mode_hidden": {
+    "message": "隐藏"
+  },
+  "btn_undo": {
+    "message": "撤销"
+  },
+  "options_search": {
+    "message": "搜索..."
+  },
+  "options_list_limit": {
+    "message": "搜索以缩小列表范围。"
+  },
+  "alert_remote_invalid": {
+    "message": "无法验证列表。"
+  },
+  "sub_sync_failed": {
+    "message": "上次更新失败。"
+  },
+  "btn_share_image": {
+    "message": "分享为图片"
+  },
+  "share_image_copied": {
+    "message": "图片已复制。"
+  },
+  "share_image_saved": {
+    "message": "图片已下载。"
+  },
+  "share_image_failed": {
+    "message": "无法创建图片。"
+  },
+  "btn_copy_link": {
+    "message": "复制链接"
+  },
+  "btn_download": {
+    "message": "下载"
+  },
+  "btn_open_original": {
+    "message": "打开原图"
+  },
+  "image_alt": {
+    "message": "图片"
+  },
+  "alert_topic_unblocked": {
+    "message": "主题已取消屏蔽"
+  },
+  "alert_entry_unblocked": {
+    "message": "条目已取消屏蔽"
+  },
+  "options_sort_default": {
+    "message": "默认"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "显示更多"
+  },
+  "options_sub_export": {
+    "message": "导出订阅"
+  },
+  "options_sub_import": {
+    "message": "导入订阅"
+  },
+  "alert_sub_import_success": {
+    "message": "订阅已导入。"
+  },
+  "alert_sub_import_invalid": {
+    "message": "订阅文件无效。"
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "احظر المستخدمين والمواضيع والمشاركات على ekşi sözlük. وسّع المحتوى تلقائيًا، واعرض الصور في الروابط، وأعدّ إعدادات واجهة متقدمة."
+  },
+  "btn_block_user": {
+    "message": "حظر هذا المستخدم"
+  },
+  "btn_block_topic": {
+    "message": "إخفاء هذا الموضوع"
+  },
+  "btn_block_entry": {
+    "message": "إخفاء هذه المشاركة"
+  },
+  "btn_unblock": {
+    "message": "إلغاء الحظر"
+  },
+  "alert_user_blocked": {
+    "message": "تم حظر المستخدم"
+  },
+  "status_blocked": {
+    "message": "محظور"
+  },
+  "tweak_auto_expand": {
+    "message": "توسيع المحتوى تلقائيًا"
+  },
+  "tweak_auto_images": {
+    "message": "إظهار الصور في الروابط"
+  },
+  "popup_filtering": {
+    "message": "التصفية"
+  },
+  "popup_users": {
+    "message": "المستخدمون"
+  },
+  "popup_topics": {
+    "message": "المواضيع"
+  },
+  "popup_entries": {
+    "message": "المشاركات"
+  },
+  "popup_open_options": {
+    "message": "الخيارات"
+  },
+  "options_blocked_users": {
+    "message": "المستخدمون المحظورون"
+  },
+  "options_blocked_topics": {
+    "message": "المواضيع المحظورة"
+  },
+  "options_blocked_entries": {
+    "message": "المشاركات المحظورة"
+  },
+  "options_show": {
+    "message": "إظهار"
+  },
+  "options_export": {
+    "message": "تصدير"
+  },
+  "options_import": {
+    "message": "استيراد"
+  },
+  "options_clear_all": {
+    "message": "مسح الكل"
+  },
+  "options_refresh": {
+    "message": "تحديث"
+  },
+  "options_add_user": {
+    "message": "إضافة مستخدم"
+  },
+  "options_add_topic": {
+    "message": "إضافة موضوع"
+  },
+  "options_add_entry": {
+    "message": "إضافة مشاركة"
+  },
+  "options_customization": {
+    "message": "التخصيص"
+  },
+  "options_hide_block_buttons": {
+    "message": "إخفاء أزرار الحظر"
+  },
+  "alert_topic_blocked": {
+    "message": "تم حظر الموضوع"
+  },
+  "alert_entry_blocked": {
+    "message": "تم حظر المشاركة"
+  },
+  "alert_user_unblocked": {
+    "message": "تم إلغاء حظر المستخدم"
+  },
+  "btn_block": {
+    "message": "حظر"
+  },
+  "alert_duplicate_item": {
+    "message": "هذا العنصر موجود بالفعل في القائمة."
+  },
+  "alert_import_success": {
+    "message": "تم الاستيراد بنجاح!"
+  },
+  "alert_import_invalid": {
+    "message": "ملف json غير صالح."
+  },
+  "confirm_clear": {
+    "message": "هل أنت متأكد من حذف جميع العناصر؟"
+  },
+  "placeholder_user": {
+    "message": "اسم المستخدم"
+  },
+  "placeholder_topic": {
+    "message": "اسم الموضوع"
+  },
+  "placeholder_entry": {
+    "message": "معرف المشاركة"
+  },
+  "options_subscriptions": {
+    "message": "الاشتراكات"
+  },
+  "placeholder_remote_url": {
+    "message": "عنوان URL للقائمة البعيدة (JSON)"
+  },
+  "options_sub_add": {
+    "message": "إضافة"
+  },
+  "options_sub_interval": {
+    "message": "فترة المزامنة:"
+  },
+  "options_sub_6h": {
+    "message": "6 ساعات"
+  },
+  "options_sub_12h": {
+    "message": "12 ساعة"
+  },
+  "options_sub_1d": {
+    "message": "يوم واحد"
+  },
+  "options_sub_2d": {
+    "message": "يومان"
+  },
+  "options_sub_1w": {
+    "message": "أسبوع واحد"
+  },
+  "options_sub_1m": {
+    "message": "شهر واحد"
+  },
+  "options_sub_update_all": {
+    "message": "تحديث الكل"
+  },
+  "options_sub_updating": {
+    "message": "جارٍ المزامنة..."
+  },
+  "options_sub_updated": {
+    "message": "تم!"
+  },
+  "options_sub_update_error": {
+    "message": "خطأ!"
+  },
+  "alert_duplicate_url": {
+    "message": "عنوان URL هذا موجود بالفعل."
+  },
+  "alert_permission_denied": {
+    "message": "تم رفض الإذن لعنوان URL هذا."
+  },
+  "alert_invalid_url": {
+    "message": "تنسيق عنوان URL غير صالح."
+  },
+  "time_never": {
+    "message": "أبداً"
+  },
+  "time_just_now": {
+    "message": "الآن"
+  },
+  "time_minutes_ago": {
+    "message": "منذ $1 دقيقة",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "منذ $1 ساعة",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_days_ago": {
+    "message": "منذ $1 يوم",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "meta_updated": {
+    "message": "تم التحديث:"
+  },
+  "meta_items": {
+    "message": "العناصر:"
+  },
+  "btn_open_url": {
+    "message": "فتح عنوان URL"
+  },
+  "btn_update_now": {
+    "message": "تحديث الآن"
+  },
+  "btn_remove": {
+    "message": "إزالة"
+  },
+  "options_add_all": {
+    "message": "إضافة الكل"
+  },
+  "suggestion_missing_items": {
+    "message": "العناصر المفقودة في القائمة المحمّلة مسبقًا: "
+  },
+  "suggestion_items_count": {
+    "message": " عناصر موجودة."
+  },
+  "options_integrations": {
+    "message": "التكاملات"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "دفع"
+  },
+  "int_btn_mobile": {
+    "message": "إرسال (الهاتف)"
+  },
+  "int_config_title": {
+    "message": "إعداد"
+  },
+  "int_config_desktop": {
+    "message": "الكمبيوتر"
+  },
+  "int_config_desktop_li1": {
+    "message": "ثبّت Meshranium Connect على هذا الكمبيوتر"
+  },
+  "int_config_desktop_li2": {
+    "message": "شغّله وأبقه في شريط النظام"
+  },
+  "int_config_desktop_li3": {
+    "message": "يتصل هذا الامتداد به تلقائيًا"
+  },
+  "int_config_mobile": {
+    "message": "الهاتف"
+  },
+  "int_config_mobile_p": {
+    "message": "ثبّت Meshranium Mobile على هاتفك"
+  },
+  "int_config_mobile_li2": {
+    "message": "اقرنه مرة واحدة برمز من Meshranium Connect"
+  },
+  "dialog_confirm": {
+    "message": "تأكيد"
+  },
+  "dialog_cancel": {
+    "message": "إلغاء"
+  },
+  "int_status_connected": {
+    "message": "تم اتصال Meshranium Connect."
+  },
+  "int_status_mobile": {
+    "message": "النقل عبر الهاتف جاهز."
+  },
+  "int_state_checking": {
+    "message": "جارٍ التحقق..."
+  },
+  "int_state_online": {
+    "message": "متصل"
+  },
+  "int_state_offline": {
+    "message": "غير متصل"
+  },
+  "int_state_disabled": {
+    "message": "متوقف"
+  },
+  "int_status_no_permission": {
+    "message": "لم يتم منح إذن Native Messaging."
+  },
+  "int_status_host_missing": {
+    "message": "المضيف الأصلي غير مثبت أو غير مصرح به."
+  },
+  "int_export_entries": {
+    "message": "تصدير المشاركات"
+  },
+  "int_export_wordlists": {
+    "message": "تصدير قوائم الكلمات"
+  },
+  "int_status_app_not_running": {
+    "message": "التطبيق الهدف غير قيد التشغيل."
+  },
+  "int_no_entries": {
+    "message": "لا توجد علامة تبويب ekşi sözlük مفتوحة."
+  },
+  "int_soon": {
+    "message": "قريباً"
+  },
+  "int_action_share_word": {
+    "message": "مشاركة المشاركة"
+  },
+  "int_action_wordlists_table": {
+    "message": "قوائم الكلمات كجدول"
+  },
+  "options_block_button_mode": {
+    "message": "أزرار الحظر"
+  },
+  "options_show_blocked": {
+    "message": "إظهار العناصر المحظورة"
+  },
+  "block_mode_always": {
+    "message": "دائمًا"
+  },
+  "block_mode_hover": {
+    "message": "عند التمرير"
+  },
+  "block_mode_hidden": {
+    "message": "مخفية"
+  },
+  "btn_undo": {
+    "message": "تراجع"
+  },
+  "options_search": {
+    "message": "بحث..."
+  },
+  "options_list_limit": {
+    "message": "ابحث لتضييق القائمة."
+  },
+  "alert_remote_invalid": {
+    "message": "تعذر التحقق من القائمة."
+  },
+  "sub_sync_failed": {
+    "message": "فشل آخر تحديث."
+  },
+  "btn_share_image": {
+    "message": "مشاركة كصورة"
+  },
+  "share_image_copied": {
+    "message": "تم نسخ الصورة."
+  },
+  "share_image_saved": {
+    "message": "تم تنزيل الصورة."
+  },
+  "share_image_failed": {
+    "message": "تعذر إنشاء الصورة."
+  },
+  "btn_copy_link": {
+    "message": "نسخ الرابط"
+  },
+  "btn_download": {
+    "message": "تنزيل"
+  },
+  "btn_open_original": {
+    "message": "فتح الأصل"
+  },
+  "image_alt": {
+    "message": "صورة"
+  },
+  "alert_topic_unblocked": {
+    "message": "تم إلغاء حظر الموضوع"
+  },
+  "alert_entry_unblocked": {
+    "message": "تم إلغاء حظر المشاركة"
+  },
+  "options_sort_default": {
+    "message": "افتراضي"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "إظهار المزيد"
+  },
+  "options_sub_export": {
+    "message": "تصدير الاشتراكات"
+  },
+  "options_sub_import": {
+    "message": "استيراد الاشتراكات"
+  },
+  "alert_sub_import_success": {
+    "message": "تم استيراد الاشتراكات."
+  },
+  "alert_sub_import_invalid": {
+    "message": "ملف اشتراكات غير صالح."
+  }
+}

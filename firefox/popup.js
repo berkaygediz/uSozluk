@@ -1,104 +1,106 @@
+import { applyI18n } from "./modules/core/i18n.js";
+import {
+  computeCounts,
+  ensureLoaded,
+  getSettings,
+} from "./modules/core/storage.js";
+
+function setUiDirection() {
+  if (/^(ar|he|fa|ur)/i.test(browser.i18n.getUILanguage())) {
+    document.documentElement.dir = "rtl";
+  }
+}
+
+setUiDirection();
+
+applyI18n({
+  filteringLabel: browser.i18n.getMessage("popup_filtering"),
+  usersLabel: browser.i18n.getMessage("popup_users"),
+  topicsLabel: browser.i18n.getMessage("popup_topics"),
+  entriesLabel: browser.i18n.getMessage("popup_entries"),
+  openOptionsBtn: browser.i18n.getMessage("popup_open_options"),
+  customizationTitle: browser.i18n.getMessage("options_customization"),
+  autoExpandLabel: browser.i18n.getMessage("tweak_auto_expand"),
+  autoImagesLabel: browser.i18n.getMessage("tweak_auto_images"),
+  blockButtonModeLabel: browser.i18n.getMessage("options_block_button_mode"),
+  showBlockedLabel: browser.i18n.getMessage("options_show_blocked"),
+  blockModeAlways: browser.i18n.getMessage("block_mode_always"),
+  blockModeHover: browser.i18n.getMessage("block_mode_hover"),
+  blockModeHidden: browser.i18n.getMessage("block_mode_hidden"),
+});
+
 document.getElementById("openOptionsBtn").addEventListener("click", () => {
   browser.runtime.openOptionsPage();
 });
 
-document.addEventListener("DOMContentLoaded", async () => {
-  try {
-    const translations = {
-      filteringLabel: browser.i18n.getMessage("popup_filtering"),
-      usersLabel: browser.i18n.getMessage("popup_users"),
-      topicsLabel: browser.i18n.getMessage("popup_topics"),
-      entriesLabel: browser.i18n.getMessage("popup_entries"),
-      openOptionsBtn: browser.i18n.getMessage("popup_open_options"),
-      customizationTitle: browser.i18n.getMessage("options_customization"),
-      autoExpandLabel: browser.i18n.getMessage("tweak_auto_expand"),
-      autoImagesLabel: browser.i18n.getMessage("tweak_auto_images"),
-    };
+async function renderCounts() {
+  const counts = await computeCounts();
+  document.getElementById("userCount").textContent = counts.users;
+  document.getElementById("topicCount").textContent = counts.topics;
+  document.getElementById("entryCount").textContent = counts.entries;
+}
 
-    for (const [id, text] of Object.entries(translations)) {
-      const el = document.getElementById(id);
-      if (el && text) {
-        const bold = el.querySelector("b");
-        if (bold) bold.textContent = text;
-        else el.textContent = text;
-      }
-    }
+async function renderToggles() {
+  await ensureLoaded();
+  const settings = getSettings();
+  document.getElementById("enableSwitch").checked = settings.enabled;
+  document.getElementById("blockButtonModeSelect").value =
+    settings.blockButtonMode;
+  document.getElementById("showBlockedToggle").checked = settings.showBlocked;
+  document.getElementById("autoExpandToggle").checked = settings.autoExpand;
+  document.getElementById("autoImagesToggle").checked = settings.autoImages;
+}
 
-    const data = await browser.storage.local.get([
-      "blockedUsers",
-      "blockedTopics",
-      "blockedEntries",
-      "remoteSubscriptions",
-    ]);
+function bindToggle(toggleId, storageKey) {
+  const toggle = document.getElementById(toggleId);
+  toggle.addEventListener("change", async () => {
+    await browser.storage.local.set({ [storageKey]: toggle.checked });
+  });
+}
 
-    const localUsers = data.blockedUsers || [];
-    const localTopics = data.blockedTopics || [];
-    const localEntries = data.blockedEntries || [];
-    const subs = data.remoteSubscriptions || [];
+bindToggle("enableSwitch", "enabled");
+bindToggle("showBlockedToggle", "showBlocked");
+bindToggle("autoExpandToggle", "autoExpand");
+bindToggle("autoImagesToggle", "autoImages");
 
-    let remoteUsers = [],
-      remoteTopics = [],
-      remoteEntries = [];
-    try {
-      remoteUsers = subs
-        .filter((s) => s.type === "users" && Array.isArray(s.data))
-        .flatMap((s) => s.data);
-      remoteTopics = subs
-        .filter((s) => s.type === "topics" && Array.isArray(s.data))
-        .flatMap((s) => s.data);
-      remoteEntries = subs
-        .filter((s) => s.type === "entries" && Array.isArray(s.data))
-        .flatMap((s) => s.data);
-    } catch (e) {
-      console.error("Popup remote list parse error:", e);
-    }
+const blockModeSelect = document.getElementById("blockButtonModeSelect");
+blockModeSelect.addEventListener("change", async () => {
+  await browser.storage.local.set({
+    blockButtonMode: blockModeSelect.value,
+    hideBlockButtons: blockModeSelect.value === "hidden",
+  });
+});
 
-    document.getElementById("userCount").textContent = new Set([
-      ...localUsers,
-      ...remoteUsers,
-    ]).size;
-    document.getElementById("topicCount").textContent = new Set([
-      ...localTopics,
-      ...remoteTopics,
-    ]).size;
-    document.getElementById("entryCount").textContent = new Set([
-      ...localEntries,
-      ...remoteEntries,
-    ]).size;
+renderCounts();
+renderToggles();
 
-    const enabledData = await browser.storage.local.get("enabled");
-    const switchInput = document.getElementById("enableSwitch");
-    switchInput.checked = enabledData.enabled ?? true;
-    switchInput.addEventListener("change", async () => {
-      await browser.storage.local.set({ enabled: switchInput.checked });
-    });
-
-    const autoExpandToggle = document.getElementById("autoExpandToggle");
-    const autoExpandData = await browser.storage.local.get("autoExpand");
-    autoExpandToggle.checked = autoExpandData.autoExpand ?? false;
-    autoExpandToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({ autoExpand: autoExpandToggle.checked });
-    });
-
-    const autoImagesToggle = document.getElementById("autoImagesToggle");
-    const autoImagesData = await browser.storage.local.get("autoImages");
-    autoImagesToggle.checked = autoImagesData.autoImages ?? false;
-    autoImagesToggle.addEventListener("change", async () => {
-      await browser.storage.local.set({ autoImages: autoImagesToggle.checked });
-    });
-
-    const promo = document.getElementById("bgEcosystemPromo");
-    const btn = document.getElementById("bgPromoClose");
-    browser.storage.local.get("hideBgPromo", ({ hideBgPromo }) => {
-      if (hideBgPromo === true && promo) promo.style.display = "none";
-    });
-    if (btn && promo) {
-      btn.addEventListener("click", () => {
-        promo.style.display = "none";
-        browser.storage.local.set({ hideBgPromo: true });
-      });
-    }
-  } catch (e) {
-    console.error("Popup Init Error:", e);
+browser.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local") return;
+  if (
+    "blockedUsers" in changes ||
+    "blockedTopics" in changes ||
+    "blockedEntries" in changes ||
+    "remoteSubscriptions" in changes
+  ) {
+    renderCounts();
   }
+  if (
+    "enabled" in changes ||
+    "blockButtonMode" in changes ||
+    "showBlocked" in changes ||
+    "autoExpand" in changes ||
+    "autoImages" in changes
+  ) {
+    renderToggles();
+  }
+});
+
+const promo = document.getElementById("bgEcosystemPromo");
+const promoClose = document.getElementById("bgPromoClose");
+browser.storage.local.get("hideBgPromo").then(({ hideBgPromo }) => {
+  if (hideBgPromo === true && promo) promo.style.display = "none";
+});
+promoClose.addEventListener("click", () => {
+  promo.style.display = "none";
+  browser.storage.local.set({ hideBgPromo: true });
 });

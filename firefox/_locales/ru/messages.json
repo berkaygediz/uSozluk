@@ -1,0 +1,395 @@
+{
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "блокируйте пользователей, темы и записи на ekşi sözlük. автоматически раскрывайте содержимое, показывайте изображения из ссылок и расширенные настройки интерфейса."
+  },
+  "btn_block_user": {
+    "message": "заблокировать этого пользователя"
+  },
+  "btn_block_topic": {
+    "message": "скрыть эту тему"
+  },
+  "btn_block_entry": {
+    "message": "скрыть эту запись"
+  },
+  "btn_unblock": {
+    "message": "разблокировать"
+  },
+  "alert_user_blocked": {
+    "message": "пользователь заблокирован"
+  },
+  "status_blocked": {
+    "message": "заблокировано"
+  },
+  "tweak_auto_expand": {
+    "message": "автоматически раскрывать содержимое"
+  },
+  "tweak_auto_images": {
+    "message": "показывать изображения в ссылках"
+  },
+  "popup_filtering": {
+    "message": "Фильтрация"
+  },
+  "popup_users": {
+    "message": "пользователи"
+  },
+  "popup_topics": {
+    "message": "темы"
+  },
+  "popup_entries": {
+    "message": "записи"
+  },
+  "popup_open_options": {
+    "message": "Настройки"
+  },
+  "options_blocked_users": {
+    "message": "заблокированные пользователи"
+  },
+  "options_blocked_topics": {
+    "message": "заблокированные темы"
+  },
+  "options_blocked_entries": {
+    "message": "заблокированные записи"
+  },
+  "options_show": {
+    "message": "Показать"
+  },
+  "options_export": {
+    "message": "Экспорт"
+  },
+  "options_import": {
+    "message": "Импорт"
+  },
+  "options_clear_all": {
+    "message": "Очистить всё"
+  },
+  "options_refresh": {
+    "message": "Обновить"
+  },
+  "options_add_user": {
+    "message": "добавить пользователя"
+  },
+  "options_add_topic": {
+    "message": "добавить тему"
+  },
+  "options_add_entry": {
+    "message": "добавить запись"
+  },
+  "options_customization": {
+    "message": "Персонализация"
+  },
+  "options_hide_block_buttons": {
+    "message": "Скрыть кнопки блокировки"
+  },
+  "alert_topic_blocked": {
+    "message": "тема заблокирована"
+  },
+  "alert_entry_blocked": {
+    "message": "запись заблокирована"
+  },
+  "alert_user_unblocked": {
+    "message": "пользователь разблокирован"
+  },
+  "btn_block": {
+    "message": "заблокировать"
+  },
+  "alert_duplicate_item": {
+    "message": "этот элемент уже есть в списке."
+  },
+  "alert_import_success": {
+    "message": "импорт выполнен!"
+  },
+  "alert_import_invalid": {
+    "message": "неверный json-файл."
+  },
+  "confirm_clear": {
+    "message": "вы уверены, что хотите удалить все элементы?"
+  },
+  "placeholder_user": {
+    "message": "имя пользователя"
+  },
+  "placeholder_topic": {
+    "message": "название темы"
+  },
+  "placeholder_entry": {
+    "message": "id записи"
+  },
+  "options_subscriptions": {
+    "message": "Подписки"
+  },
+  "placeholder_remote_url": {
+    "message": "URL удаленного списка (JSON)"
+  },
+  "options_sub_add": {
+    "message": "Добавить"
+  },
+  "options_sub_interval": {
+    "message": "Интервал синхронизации:"
+  },
+  "options_sub_6h": {
+    "message": "6 часов"
+  },
+  "options_sub_12h": {
+    "message": "12 часов"
+  },
+  "options_sub_1d": {
+    "message": "1 день"
+  },
+  "options_sub_2d": {
+    "message": "2 дня"
+  },
+  "options_sub_1w": {
+    "message": "1 неделя"
+  },
+  "options_sub_1m": {
+    "message": "1 месяц"
+  },
+  "options_sub_update_all": {
+    "message": "Обновить все"
+  },
+  "options_sub_updating": {
+    "message": "Синхронизация..."
+  },
+  "options_sub_updated": {
+    "message": "готово!"
+  },
+  "options_sub_update_error": {
+    "message": "ошибка!"
+  },
+  "alert_duplicate_url": {
+    "message": "Этот URL уже существует."
+  },
+  "alert_permission_denied": {
+    "message": "Отказано в доступе к этому URL."
+  },
+  "alert_invalid_url": {
+    "message": "Неверный формат URL."
+  },
+  "time_never": {
+    "message": "Никогда"
+  },
+  "time_just_now": {
+    "message": "Только что"
+  },
+  "time_minutes_ago": {
+    "message": "$1 минут назад",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "$1 часов назад",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_days_ago": {
+    "message": "$1 дней назад",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "meta_updated": {
+    "message": "Обновлено:"
+  },
+  "meta_items": {
+    "message": "Элементы:"
+  },
+  "btn_open_url": {
+    "message": "Открыть URL"
+  },
+  "btn_update_now": {
+    "message": "Обновить сейчас"
+  },
+  "btn_remove": {
+    "message": "Удалить"
+  },
+  "options_add_all": {
+    "message": "добавить все"
+  },
+  "suggestion_missing_items": {
+    "message": "отсутствующие элементы в предзагруженном списке: "
+  },
+  "suggestion_items_count": {
+    "message": " элементов найдено."
+  },
+  "options_integrations": {
+    "message": "Интеграции"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "Отправить"
+  },
+  "int_btn_mobile": {
+    "message": "Отправить (Телефон)"
+  },
+  "int_config_title": {
+    "message": "Настройка"
+  },
+  "int_config_desktop": {
+    "message": "Компьютер"
+  },
+  "int_config_desktop_li1": {
+    "message": "Установите Meshranium Connect на этот компьютер"
+  },
+  "int_config_desktop_li2": {
+    "message": "Запустите его и оставьте в системном трее"
+  },
+  "int_config_desktop_li3": {
+    "message": "Расширение подключится к нему автоматически"
+  },
+  "int_config_mobile": {
+    "message": "Телефон"
+  },
+  "int_config_mobile_p": {
+    "message": "Установите Meshranium Mobile на телефон"
+  },
+  "int_config_mobile_li2": {
+    "message": "Один раз сопрягите с кодом из Meshranium Connect"
+  },
+  "dialog_confirm": {
+    "message": "подтвердить"
+  },
+  "dialog_cancel": {
+    "message": "отмена"
+  },
+  "int_status_connected": {
+    "message": "Meshranium Connect подключен."
+  },
+  "int_status_mobile": {
+    "message": "Мобильная передача готова."
+  },
+  "int_state_checking": {
+    "message": "Проверка..."
+  },
+  "int_state_online": {
+    "message": "Подключено"
+  },
+  "int_state_offline": {
+    "message": "Нет подключения"
+  },
+  "int_state_disabled": {
+    "message": "Выключено"
+  },
+  "int_status_no_permission": {
+    "message": "Разрешение Native Messaging не предоставлено."
+  },
+  "int_status_host_missing": {
+    "message": "Собственный хост не установлен или не авторизован."
+  },
+  "int_export_entries": {
+    "message": "Экспорт записей"
+  },
+  "int_export_wordlists": {
+    "message": "Экспорт списков слов"
+  },
+  "int_status_app_not_running": {
+    "message": "Целевое приложение не запущено."
+  },
+  "int_no_entries": {
+    "message": "нет открытой вкладки ekşi sözlük."
+  },
+  "int_soon": {
+    "message": "Скоро"
+  },
+  "int_action_share_word": {
+    "message": "Поделиться записью"
+  },
+  "int_action_wordlists_table": {
+    "message": "Списки слов как таблица"
+  },
+  "options_block_button_mode": {
+    "message": "Кнопки блокировки"
+  },
+  "options_show_blocked": {
+    "message": "Показывать заблокированные элементы"
+  },
+  "block_mode_always": {
+    "message": "Всегда"
+  },
+  "block_mode_hover": {
+    "message": "При наведении"
+  },
+  "block_mode_hidden": {
+    "message": "Скрыты"
+  },
+  "btn_undo": {
+    "message": "Отменить"
+  },
+  "options_search": {
+    "message": "Поиск..."
+  },
+  "options_list_limit": {
+    "message": "Ищите, чтобы сузить список."
+  },
+  "alert_remote_invalid": {
+    "message": "Не удалось проверить список."
+  },
+  "sub_sync_failed": {
+    "message": "Последнее обновление не удалось."
+  },
+  "btn_share_image": {
+    "message": "Поделиться как изображение"
+  },
+  "share_image_copied": {
+    "message": "Изображение скопировано."
+  },
+  "share_image_saved": {
+    "message": "Изображение загружено."
+  },
+  "share_image_failed": {
+    "message": "Не удалось создать изображение."
+  },
+  "btn_copy_link": {
+    "message": "Копировать ссылку"
+  },
+  "btn_download": {
+    "message": "Скачать"
+  },
+  "btn_open_original": {
+    "message": "Открыть оригинал"
+  },
+  "image_alt": {
+    "message": "Изображение"
+  },
+  "alert_topic_unblocked": {
+    "message": "тема разблокирована"
+  },
+  "alert_entry_unblocked": {
+    "message": "запись разблокирована"
+  },
+  "options_sort_default": {
+    "message": "По умолчанию"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "Показать ещё"
+  },
+  "options_sub_export": {
+    "message": "Экспортировать подписки"
+  },
+  "options_sub_import": {
+    "message": "Импортировать подписки"
+  },
+  "alert_sub_import_success": {
+    "message": "Подписки импортированы."
+  },
+  "alert_sub_import_invalid": {
+    "message": "Неверный файл подписок."
+  }
+}

@@ -2,7 +2,7 @@
   "name": "__MSG_app_name__",
   "short_name": "uSozluk",
   "description": "__MSG_app_description__",
-  "version": "2.5.0.0",
+  "version": "3.0.0.0",
   "default_locale": "tr",
   "manifest_version": 3,
   "browser_specific_settings": {
@@ -33,6 +33,30 @@
     "*://*/*"
   ],
   "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "modules/*.js",
+        "modules/core/*.js",
+        "modules/features/*.js",
+        "modules/data/*.js",
+        "modules/integrations/*.js"
+      ],
+      "matches": [
+        "*://eksisozluk.com/*",
+        "*://*.eksisozluk.com/*",
+        "*://eksisozluk.net/*",
+        "*://eksisozluk.org/*",
+        "*://eksisozluk2023.com/*",
+        "*://eksisozluk2024.com/*",
+        "*://eksisozluk2025.com/*",
+        "*://eksisozluk1923.com/*",
+        "*://eksi.is/*",
+        "*://eksi.so/*",
+        "*://soz.lk/*"
+      ]
+    }
+  ],
   "content_scripts": [
     {
       "matches": [

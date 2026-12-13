@@ -1,0 +1,395 @@
+{
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "ekşi sözlük のユーザー、トピック、エントリをブロック。コンテンツの自動展開、リンク画像の表示、高度な UI 設定。"
+  },
+  "btn_block_user": {
+    "message": "このユーザーをブロック"
+  },
+  "btn_block_topic": {
+    "message": "このトピックを非表示"
+  },
+  "btn_block_entry": {
+    "message": "このエントリを非表示"
+  },
+  "btn_unblock": {
+    "message": "ブロック解除"
+  },
+  "alert_user_blocked": {
+    "message": "ユーザーをブロックしました"
+  },
+  "status_blocked": {
+    "message": "ブロック中"
+  },
+  "tweak_auto_expand": {
+    "message": "コンテンツを自動展開"
+  },
+  "tweak_auto_images": {
+    "message": "リンク内の画像を表示"
+  },
+  "popup_filtering": {
+    "message": "フィルタリング"
+  },
+  "popup_users": {
+    "message": "ユーザー"
+  },
+  "popup_topics": {
+    "message": "トピック"
+  },
+  "popup_entries": {
+    "message": "エントリ"
+  },
+  "popup_open_options": {
+    "message": "オプション"
+  },
+  "options_blocked_users": {
+    "message": "ブロックしたユーザー"
+  },
+  "options_blocked_topics": {
+    "message": "ブロックしたトピック"
+  },
+  "options_blocked_entries": {
+    "message": "ブロックしたエントリ"
+  },
+  "options_show": {
+    "message": "表示"
+  },
+  "options_export": {
+    "message": "エクスポート"
+  },
+  "options_import": {
+    "message": "インポート"
+  },
+  "options_clear_all": {
+    "message": "すべてクリア"
+  },
+  "options_refresh": {
+    "message": "更新"
+  },
+  "options_add_user": {
+    "message": "ユーザーを追加"
+  },
+  "options_add_topic": {
+    "message": "トピックを追加"
+  },
+  "options_add_entry": {
+    "message": "エントリを追加"
+  },
+  "options_customization": {
+    "message": "カスタマイズ"
+  },
+  "options_hide_block_buttons": {
+    "message": "ブロックボタンを非表示"
+  },
+  "alert_topic_blocked": {
+    "message": "トピックをブロックしました"
+  },
+  "alert_entry_blocked": {
+    "message": "エントリをブロックしました"
+  },
+  "alert_user_unblocked": {
+    "message": "ユーザーのブロックを解除しました"
+  },
+  "btn_block": {
+    "message": "ブロック"
+  },
+  "alert_duplicate_item": {
+    "message": "この項目はすでにリストにあります。"
+  },
+  "alert_import_success": {
+    "message": "インポートに成功しました！"
+  },
+  "alert_import_invalid": {
+    "message": "無効な json ファイルです。"
+  },
+  "confirm_clear": {
+    "message": "すべての項目を削除してもよろしいですか？"
+  },
+  "placeholder_user": {
+    "message": "ユーザー名"
+  },
+  "placeholder_topic": {
+    "message": "トピック名"
+  },
+  "placeholder_entry": {
+    "message": "エントリ id"
+  },
+  "options_subscriptions": {
+    "message": "サブスクリプション"
+  },
+  "placeholder_remote_url": {
+    "message": "リモートリストURL (JSON)"
+  },
+  "options_sub_add": {
+    "message": "追加"
+  },
+  "options_sub_interval": {
+    "message": "同期間隔："
+  },
+  "options_sub_6h": {
+    "message": "6時間"
+  },
+  "options_sub_12h": {
+    "message": "12時間"
+  },
+  "options_sub_1d": {
+    "message": "1日"
+  },
+  "options_sub_2d": {
+    "message": "2日"
+  },
+  "options_sub_1w": {
+    "message": "1週間"
+  },
+  "options_sub_1m": {
+    "message": "1ヶ月"
+  },
+  "options_sub_update_all": {
+    "message": "すべて更新"
+  },
+  "options_sub_updating": {
+    "message": "同期中..."
+  },
+  "options_sub_updated": {
+    "message": "完了しました！"
+  },
+  "options_sub_update_error": {
+    "message": "エラー！"
+  },
+  "alert_duplicate_url": {
+    "message": "このURLは既に存在します。"
+  },
+  "alert_permission_denied": {
+    "message": "このURLへのアクセス許可が拒否されました。"
+  },
+  "alert_invalid_url": {
+    "message": "無効なURL形式です。"
+  },
+  "time_never": {
+    "message": "なし"
+  },
+  "time_just_now": {
+    "message": "たった今"
+  },
+  "time_minutes_ago": {
+    "message": "$1 分前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "$1 時間前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_days_ago": {
+    "message": "$1 日前",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "meta_updated": {
+    "message": "更新："
+  },
+  "meta_items": {
+    "message": "アイテム："
+  },
+  "btn_open_url": {
+    "message": "URLを開く"
+  },
+  "btn_update_now": {
+    "message": "今すぐ更新"
+  },
+  "btn_remove": {
+    "message": "削除"
+  },
+  "options_add_all": {
+    "message": "すべて追加"
+  },
+  "suggestion_missing_items": {
+    "message": "プリロードリストにない項目: "
+  },
+  "suggestion_items_count": {
+    "message": " 件見つかりました。"
+  },
+  "options_integrations": {
+    "message": "統合"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "プッシュ"
+  },
+  "int_btn_mobile": {
+    "message": "送信（モバイル）"
+  },
+  "int_config_title": {
+    "message": "設定"
+  },
+  "int_config_desktop": {
+    "message": "デスクトップ"
+  },
+  "int_config_desktop_li1": {
+    "message": "このコンピューターに Meshranium Connect をインストール"
+  },
+  "int_config_desktop_li2": {
+    "message": "起動してシステムトレイに常駐させる"
+  },
+  "int_config_desktop_li3": {
+    "message": "この拡張機能は自動的に接続します"
+  },
+  "int_config_mobile": {
+    "message": "モバイル"
+  },
+  "int_config_mobile_p": {
+    "message": "スマートフォンに Meshranium Mobile をインストール"
+  },
+  "int_config_mobile_li2": {
+    "message": "Meshranium Connect のコードで一度ペアリング"
+  },
+  "dialog_confirm": {
+    "message": "確認"
+  },
+  "dialog_cancel": {
+    "message": "キャンセル"
+  },
+  "int_status_connected": {
+    "message": "Meshranium Connect に接続しました。"
+  },
+  "int_status_mobile": {
+    "message": "モバイル転送の準備ができました。"
+  },
+  "int_state_checking": {
+    "message": "確認中..."
+  },
+  "int_state_online": {
+    "message": "接続済み"
+  },
+  "int_state_offline": {
+    "message": "未接続"
+  },
+  "int_state_disabled": {
+    "message": "オフ"
+  },
+  "int_status_no_permission": {
+    "message": "ネイティブメッセージングの権限が許可されていません。"
+  },
+  "int_status_host_missing": {
+    "message": "ネイティブホストがインストールされていないか、許可されていません。"
+  },
+  "int_export_entries": {
+    "message": "エントリをエクスポート"
+  },
+  "int_export_wordlists": {
+    "message": "単語リストをエクスポート"
+  },
+  "int_status_app_not_running": {
+    "message": "対象アプリが実行されていません。"
+  },
+  "int_no_entries": {
+    "message": "開いている ekşi sözlük タブがありません。"
+  },
+  "int_soon": {
+    "message": "近日公開"
+  },
+  "int_action_share_word": {
+    "message": "エントリを共有"
+  },
+  "int_action_wordlists_table": {
+    "message": "単語リストを表として"
+  },
+  "options_block_button_mode": {
+    "message": "ブロックボタン"
+  },
+  "options_show_blocked": {
+    "message": "ブロックした項目を表示"
+  },
+  "block_mode_always": {
+    "message": "常に"
+  },
+  "block_mode_hover": {
+    "message": "ホバー時"
+  },
+  "block_mode_hidden": {
+    "message": "非表示"
+  },
+  "btn_undo": {
+    "message": "元に戻す"
+  },
+  "options_search": {
+    "message": "検索..."
+  },
+  "options_list_limit": {
+    "message": "検索してリストを絞り込む。"
+  },
+  "alert_remote_invalid": {
+    "message": "リストを確認できませんでした。"
+  },
+  "sub_sync_failed": {
+    "message": "前回の更新に失敗しました。"
+  },
+  "btn_share_image": {
+    "message": "画像として共有"
+  },
+  "share_image_copied": {
+    "message": "画像をコピーしました。"
+  },
+  "share_image_saved": {
+    "message": "画像をダウンロードしました。"
+  },
+  "share_image_failed": {
+    "message": "画像を作成できませんでした。"
+  },
+  "btn_copy_link": {
+    "message": "リンクをコピー"
+  },
+  "btn_download": {
+    "message": "ダウンロード"
+  },
+  "btn_open_original": {
+    "message": "元画像を開く"
+  },
+  "image_alt": {
+    "message": "画像"
+  },
+  "alert_topic_unblocked": {
+    "message": "トピックのブロックを解除しました"
+  },
+  "alert_entry_unblocked": {
+    "message": "エントリのブロックを解除しました"
+  },
+  "options_sort_default": {
+    "message": "既定"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "さらに表示"
+  },
+  "options_sub_export": {
+    "message": "購読をエクスポート"
+  },
+  "options_sub_import": {
+    "message": "購読をインポート"
+  },
+  "alert_sub_import_success": {
+    "message": "購読をインポートしました。"
+  },
+  "alert_sub_import_invalid": {
+    "message": "購読ファイルが無効です。"
+  }
+}

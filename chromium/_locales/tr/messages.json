@@ -1,269 +1,380 @@
 {
-    "app_name": {
-        "message": "uSozluk - ekşi sözlük için engelleme & ince ayar"
-    },
-    "app_description": {
-        "message": "ekşi sözlük'te kullanıcı, başlık ve entry engelleme. otomatik içerik açma, görsel gösterimi ve gelişmiş arayüz ayarları."
-    },
-    "btn_block_user": {
-        "message": "bu kullanıcıyı engelle"
-    },
-    "btn_block_topic": {
-        "message": "bu başlığı gizle"
-    },
-    "btn_block_entry": {
-        "message": "bu entry'i gizle"
-    },
-    "btn_unblock": {
-        "message": "engeli kaldır"
-    },
-    "alert_user_blocked": {
-        "message": "kullanıcı engellendi"
-    },
-    "status_blocked": {
-        "message": "engelli"
-    },
-    "tweak_auto_expand": {
-        "message": "devamını otomatik aç"
-    },
-    "tweak_auto_images": {
-        "message": "linklerdeki görselleri göster"
-    },
-    "popup_filtering": {
-        "message": "Filtreleme"
-    },
-    "popup_status": {
-        "message": "durum"
-    },
-    "popup_users": {
-        "message": "kullanıcılar"
-    },
-    "popup_topics": {
-        "message": "başlıklar"
-    },
-    "popup_entries": {
-        "message": "entry'ler"
-    },
-    "popup_adaptive_tweaks": {
-        "message": "uyarlanabilir düzenlemeler"
-    },
-    "popup_open_options": {
-        "message": "seçenekler"
-    },
-    "options_blocked_users": {
-        "message": "engelli kullanıcılar"
-    },
-    "options_blocked_topics": {
-        "message": "engelli başlıklar"
-    },
-    "options_blocked_entries": {
-        "message": "engelli entry'ler"
-    },
-    "options_show": {
-        "message": "göster"
-    },
-    "options_export": {
-        "message": "dışa aktar"
-    },
-    "options_import": {
-        "message": "içe aktar"
-    },
-    "options_clear_all": {
-        "message": "tümünü temizle"
-    },
-    "options_refresh": {
-        "message": "yenile"
-    },
-    "options_add_user": {
-        "message": "kullanıcı ekle"
-    },
-    "options_add_topic": {
-        "message": "başlık ekle"
-    },
-    "options_add_entry": {
-        "message": "entry ekle"
-    },
-    "options_customization": {
-        "message": "Özelleştirme"
-    },
-    "options_hide_block_buttons": {
-        "message": "engelleme butonlarını gizle"
-    },
-    "alert_topic_blocked": {
-        "message": "başlık engellendi"
-    },
-    "alert_entry_blocked": {
-        "message": "entry engellendi"
-    },
-    "alert_user_unblocked": {
-        "message": "kullanıcının engeli kaldırıldı"
-    },
-    "btn_block": {
-        "message": "engelle"
-    },
-    "alert_duplicate_item": {
-        "message": "bu öğe zaten listede mevcut."
-    },
-    "alert_import_success": {
-        "message": "içe aktarma başarılı!"
-    },
-    "alert_import_invalid": {
-        "message": "geçersiz json dosyası."
-    },
-    "confirm_clear": {
-        "message": "tüm öğeleri silmek istediğinizden emin misiniz?"
-    },
-    "placeholder_user": {
-        "message": "kullanıcı adı"
-    },
-    "placeholder_topic": {
-        "message": "başlık adı"
-    },
-    "placeholder_entry": {
-        "message": "entry id"
-    },
-    "options_subscriptions": {
-        "message": "Abonelikler"
-    },
-    "placeholder_remote_url": {
-        "message": "uzak liste url'si (json)"
-    },
-    "options_sub_add": {
-        "message": "ekle"
-    },
-    "options_sub_interval": {
-        "message": "güncelleme sıklığı:"
-    },
-    "options_sub_10s": {
-        "message": "10 saniye (test)"
-    },
-    "options_sub_6h": {
-        "message": "6 saat"
-    },
-    "options_sub_12h": {
-        "message": "12 saat"
-    },
-    "options_sub_1d": {
-        "message": "1 gün"
-    },
-    "options_sub_2d": {
-        "message": "2 gün"
-    },
-    "options_sub_1w": {
-        "message": "1 hafta"
-    },
-    "options_sub_1m": {
-        "message": "1 ay"
-    },
-    "options_sub_update_all": {
-        "message": "şimdi güncelle"
-    },
-    "options_sub_updating": {
-        "message": "güncelleniyor..."
-    },
-    "options_sub_updated": {
-        "message": "tamamlandı!"
-    },
-    "options_sub_update_error": {
-        "message": "hata!"
-    },
-    "alert_duplicate_url": {
-        "message": "bu url zaten ekli."
-    },
-    "alert_permission_denied": {
-        "message": "url'ye erişim izni verilmedi."
-    },
-    "alert_invalid_url": {
-        "message": "geçersiz url formatı."
-    },
-    "time_never": {
-        "message": "hiç"
-    },
-    "time_just_now": {
-        "message": "az önce"
-    },
-    "time_minutes_ago": {
-        "message": "$1 dakika önce"
-    },
-    "time_hours_ago": {
-        "message": "$1 saat önce"
-    },
-    "time_days_ago": {
-        "message": "$1 gün önce"
-    },
-    "meta_updated": {
-        "message": "güncelleme:"
-    },
-    "meta_items": {
-        "message": "öğe:"
-    },
-    "btn_open_url": {
-        "message": "url'yi aç"
-    },
-    "btn_update_now": {
-        "message": "şimdi güncelle"
-    },
-    "btn_remove": {
-        "message": "kaldır"
-    },
-    "options_add_all": {
-        "message": "tümünü ekle"
-    },
-    "suggestion_missing_items": {
-        "message": "önyüklü listede eklenmemiş "
-    },
-    "suggestion_items_count": {
-        "message": " öğe var."
-    },
-    "error_loading_suggestions": {
-        "message": "öneriler yüklenirken hata:"
-    },
-    "options_integrations": {
-        "message": "Entegrasyonlar"
-    },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
-    },
-    "int_action_documentize": {
-        "message": "belgele"
-    },
-    "int_action_send_details": {
-        "message": "detayları gönder"
-    },
-    "int_action_summarize_llm": {
-        "message": "özetle (llm)"
-    },
-    "int_action_research_web": {
-        "message": "araştır (web+llm)"
-    },
-    "int_action_import_table": {
-        "message": "tabloyu içe aktar"
-    },
-    "int_action_extract_authors": {
-        "message": "yazarları listele"
-    },
-    "int_action_export_blocked_items": {
-        "message": "engellenen öğeleri dışa aktar"
-    },
-    "int_btn_push": {
-        "message": "gönder"
-    },
-    "int_config_title": {
-        "message": "Yapılandırma"
-    },
-    "int_config_desktop": {
-        "message": "Masaüstü"
-    },
-    "int_config_desktop_li1": {
-        "message": "en son sürüm uygulamalar yüklü olmalı"
-    },
-    "int_config_desktop_li2": {
-        "message": "native messaging host kayıtlı olmalı"
-    },
-    "int_config_mobile": {
-        "message": "Mobil"
-    },
-    "int_config_mobile_p": {
-        "message": "- OpenLapis Connect uygulaması yakında."
-    }
+  "app_name": {
+    "message": "uSozluk - ekşi sözlük için engelleme & ince ayar"
+  },
+  "app_description": {
+    "message": "ekşi sözlük'te kullanıcı, başlık ve entry engelleme. otomatik içerik açma, görsel gösterimi ve gelişmiş arayüz ayarları."
+  },
+  "btn_block_user": {
+    "message": "bu kullanıcıyı engelle"
+  },
+  "btn_block_topic": {
+    "message": "bu başlığı gizle"
+  },
+  "btn_block_entry": {
+    "message": "bu entry'i gizle"
+  },
+  "btn_unblock": {
+    "message": "engeli kaldır"
+  },
+  "alert_user_blocked": {
+    "message": "kullanıcı engellendi"
+  },
+  "status_blocked": {
+    "message": "engelli"
+  },
+  "tweak_auto_expand": {
+    "message": "devamını otomatik aç"
+  },
+  "tweak_auto_images": {
+    "message": "linklerdeki görselleri göster"
+  },
+  "popup_filtering": {
+    "message": "Filtreleme"
+  },
+  "popup_users": {
+    "message": "kullanıcılar"
+  },
+  "popup_topics": {
+    "message": "başlıklar"
+  },
+  "popup_entries": {
+    "message": "entry'ler"
+  },
+  "popup_open_options": {
+    "message": "seçenekler"
+  },
+  "options_blocked_users": {
+    "message": "engelli kullanıcılar"
+  },
+  "options_blocked_topics": {
+    "message": "engelli başlıklar"
+  },
+  "options_blocked_entries": {
+    "message": "engelli entry'ler"
+  },
+  "options_show": {
+    "message": "göster"
+  },
+  "options_export": {
+    "message": "dışa aktar"
+  },
+  "options_import": {
+    "message": "içe aktar"
+  },
+  "options_clear_all": {
+    "message": "tümünü temizle"
+  },
+  "options_refresh": {
+    "message": "yenile"
+  },
+  "options_add_user": {
+    "message": "kullanıcı ekle"
+  },
+  "options_add_topic": {
+    "message": "başlık ekle"
+  },
+  "options_add_entry": {
+    "message": "entry ekle"
+  },
+  "options_customization": {
+    "message": "Özelleştirme"
+  },
+  "options_hide_block_buttons": {
+    "message": "engelleme butonlarını gizle"
+  },
+  "alert_topic_blocked": {
+    "message": "başlık engellendi"
+  },
+  "alert_entry_blocked": {
+    "message": "entry engellendi"
+  },
+  "alert_user_unblocked": {
+    "message": "kullanıcının engeli kaldırıldı"
+  },
+  "btn_block": {
+    "message": "engelle"
+  },
+  "alert_duplicate_item": {
+    "message": "bu öğe zaten listede mevcut."
+  },
+  "alert_import_success": {
+    "message": "içe aktarma başarılı!"
+  },
+  "alert_import_invalid": {
+    "message": "geçersiz json dosyası."
+  },
+  "confirm_clear": {
+    "message": "tüm öğeleri silmek istediğinizden emin misiniz?"
+  },
+  "placeholder_user": {
+    "message": "kullanıcı adı"
+  },
+  "placeholder_topic": {
+    "message": "başlık adı"
+  },
+  "placeholder_entry": {
+    "message": "entry id"
+  },
+  "options_subscriptions": {
+    "message": "Abonelikler"
+  },
+  "placeholder_remote_url": {
+    "message": "uzak liste url'si (json)"
+  },
+  "options_sub_add": {
+    "message": "ekle"
+  },
+  "options_sub_interval": {
+    "message": "güncelleme sıklığı:"
+  },
+  "options_sub_6h": {
+    "message": "6 saat"
+  },
+  "options_sub_12h": {
+    "message": "12 saat"
+  },
+  "options_sub_1d": {
+    "message": "1 gün"
+  },
+  "options_sub_2d": {
+    "message": "2 gün"
+  },
+  "options_sub_1w": {
+    "message": "1 hafta"
+  },
+  "options_sub_1m": {
+    "message": "1 ay"
+  },
+  "options_sub_update_all": {
+    "message": "şimdi güncelle"
+  },
+  "options_sub_updating": {
+    "message": "güncelleniyor..."
+  },
+  "options_sub_updated": {
+    "message": "tamamlandı!"
+  },
+  "options_sub_update_error": {
+    "message": "hata!"
+  },
+  "alert_duplicate_url": {
+    "message": "bu url zaten ekli."
+  },
+  "alert_permission_denied": {
+    "message": "url'ye erişim izni verilmedi."
+  },
+  "alert_invalid_url": {
+    "message": "geçersiz url formatı."
+  },
+  "time_never": {
+    "message": "hiç"
+  },
+  "time_just_now": {
+    "message": "az önce"
+  },
+  "time_minutes_ago": {
+    "message": "$1 dakika önce"
+  },
+  "time_hours_ago": {
+    "message": "$1 saat önce"
+  },
+  "time_days_ago": {
+    "message": "$1 gün önce"
+  },
+  "meta_updated": {
+    "message": "güncelleme:"
+  },
+  "meta_items": {
+    "message": "öğe:"
+  },
+  "btn_open_url": {
+    "message": "url'yi aç"
+  },
+  "btn_update_now": {
+    "message": "şimdi güncelle"
+  },
+  "btn_remove": {
+    "message": "kaldır"
+  },
+  "options_add_all": {
+    "message": "tümünü ekle"
+  },
+  "suggestion_missing_items": {
+    "message": "önyüklü listede eklenmemiş "
+  },
+  "suggestion_items_count": {
+    "message": " öğe var."
+  },
+  "options_integrations": {
+    "message": "Entegrasyonlar"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "Gönder"
+  },
+  "int_btn_mobile": {
+    "message": "Gönder (Mobil)"
+  },
+  "int_config_title": {
+    "message": "Kurulum"
+  },
+  "int_config_desktop": {
+    "message": "Masaüstü"
+  },
+  "int_config_desktop_li1": {
+    "message": "Bu bilgisayara Meshranium Connect'i kurun."
+  },
+  "int_config_desktop_li2": {
+    "message": "Başlatıp sistem tepsisinde açık bırakın."
+  },
+  "int_config_desktop_li3": {
+    "message": "Bu eklenti ona otomatik bağlanır."
+  },
+  "int_config_mobile": {
+    "message": "Mobil"
+  },
+  "int_config_mobile_p": {
+    "message": "Telefonunuza Meshranium Mobile'ı kurun."
+  },
+  "int_config_mobile_li2": {
+    "message": "Meshranium Connect üzerinden tek seferlik eşleştirin."
+  },
+  "dialog_confirm": {
+    "message": "onayla"
+  },
+  "dialog_cancel": {
+    "message": "iptal"
+  },
+  "int_status_connected": {
+    "message": "Meshranium Connect bağlandı."
+  },
+  "int_status_mobile": {
+    "message": "Mobil aktarım hazır."
+  },
+  "int_state_checking": {
+    "message": "Kontrol ediliyor..."
+  },
+  "int_state_online": {
+    "message": "Bağlı"
+  },
+  "int_state_offline": {
+    "message": "Bağlantı yok"
+  },
+  "int_state_disabled": {
+    "message": "Kapalı"
+  },
+  "int_status_no_permission": {
+    "message": "Native Messaging izni verilmedi."
+  },
+  "int_status_host_missing": {
+    "message": "Native host kurulu veya yetkili değil."
+  },
+  "int_export_entries": {
+    "message": "maddeleri dışa aktar"
+  },
+  "int_export_wordlists": {
+    "message": "kelime listelerini dışa aktar"
+  },
+  "int_status_app_not_running": {
+    "message": "Hedef uygulama açık değil."
+  },
+  "int_no_entries": {
+    "message": "açık ekşi sözlük sekmesi yok."
+  },
+  "int_soon": {
+    "message": "Yakında"
+  },
+  "int_action_share_word": {
+    "message": "maddeyi paylaş"
+  },
+  "int_action_wordlists_table": {
+    "message": "listeyi tablo yap"
+  },
+  "options_block_button_mode": {
+    "message": "Engelleme butonları"
+  },
+  "options_show_blocked": {
+    "message": "Engellenenleri göster"
+  },
+  "block_mode_always": {
+    "message": "Her zaman"
+  },
+  "block_mode_hover": {
+    "message": "Hover'da"
+  },
+  "block_mode_hidden": {
+    "message": "Gizli"
+  },
+  "btn_undo": {
+    "message": "Geri al"
+  },
+  "options_search": {
+    "message": "Ara..."
+  },
+  "options_list_limit": {
+    "message": "Listeyi daraltmak için arayın."
+  },
+  "alert_remote_invalid": {
+    "message": "Liste doğrulanamadı."
+  },
+  "sub_sync_failed": {
+    "message": "Son güncelleme başarısız."
+  },
+  "btn_share_image": {
+    "message": "Görsel olarak paylaş"
+  },
+  "share_image_copied": {
+    "message": "Görsel kopyalandı."
+  },
+  "share_image_saved": {
+    "message": "Görsel indirildi."
+  },
+  "share_image_failed": {
+    "message": "Görsel oluşturulamadı."
+  },
+  "btn_copy_link": {
+    "message": "Bağlantıyı kopyala"
+  },
+  "btn_download": {
+    "message": "İndir"
+  },
+  "btn_open_original": {
+    "message": "Orijinali aç"
+  },
+  "image_alt": {
+    "message": "Görsel"
+  },
+  "alert_topic_unblocked": {
+    "message": "başlık engeli kaldırıldı"
+  },
+  "alert_entry_unblocked": {
+    "message": "entry engeli kaldırıldı"
+  },
+  "options_sort_default": {
+    "message": "Varsayılan"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "Daha fazla göster"
+  },
+  "options_sub_export": {
+    "message": "Abonelikleri dışa aktar"
+  },
+  "options_sub_import": {
+    "message": "Abonelikleri içe aktar"
+  },
+  "alert_sub_import_success": {
+    "message": "Abonelikler içe aktarıldı."
+  },
+  "alert_sub_import_invalid": {
+    "message": "Geçersiz abonelik dosyası."
+  }
 }

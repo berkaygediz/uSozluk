@@ -1,0 +1,395 @@
+{
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "bloqueie usuários, tópicos e entradas no ekşi sözlük. expanda conteúdo automaticamente, mostre imagens de links e ajustes avançados de interface."
+  },
+  "btn_block_user": {
+    "message": "bloquear este usuário"
+  },
+  "btn_block_topic": {
+    "message": "ocultar este tópico"
+  },
+  "btn_block_entry": {
+    "message": "ocultar esta entrada"
+  },
+  "btn_unblock": {
+    "message": "desbloquear"
+  },
+  "alert_user_blocked": {
+    "message": "usuário bloqueado"
+  },
+  "status_blocked": {
+    "message": "bloqueado"
+  },
+  "tweak_auto_expand": {
+    "message": "expandir conteúdo automaticamente"
+  },
+  "tweak_auto_images": {
+    "message": "mostrar imagens nos links"
+  },
+  "popup_filtering": {
+    "message": "Filtragem"
+  },
+  "popup_users": {
+    "message": "usuários"
+  },
+  "popup_topics": {
+    "message": "tópicos"
+  },
+  "popup_entries": {
+    "message": "entradas"
+  },
+  "popup_open_options": {
+    "message": "Opções"
+  },
+  "options_blocked_users": {
+    "message": "usuários bloqueados"
+  },
+  "options_blocked_topics": {
+    "message": "tópicos bloqueados"
+  },
+  "options_blocked_entries": {
+    "message": "entradas bloqueadas"
+  },
+  "options_show": {
+    "message": "Mostrar"
+  },
+  "options_export": {
+    "message": "Exportar"
+  },
+  "options_import": {
+    "message": "Importar"
+  },
+  "options_clear_all": {
+    "message": "Limpar Tudo"
+  },
+  "options_refresh": {
+    "message": "Atualizar"
+  },
+  "options_add_user": {
+    "message": "adicionar usuário"
+  },
+  "options_add_topic": {
+    "message": "adicionar tópico"
+  },
+  "options_add_entry": {
+    "message": "adicionar entrada"
+  },
+  "options_customization": {
+    "message": "Personalização"
+  },
+  "options_hide_block_buttons": {
+    "message": "Ocultar Botões de Bloqueio"
+  },
+  "alert_topic_blocked": {
+    "message": "tópico bloqueado"
+  },
+  "alert_entry_blocked": {
+    "message": "entrada bloqueada"
+  },
+  "alert_user_unblocked": {
+    "message": "usuário desbloqueado"
+  },
+  "btn_block": {
+    "message": "bloquear"
+  },
+  "alert_duplicate_item": {
+    "message": "este item já está na lista."
+  },
+  "alert_import_success": {
+    "message": "importação concluída!"
+  },
+  "alert_import_invalid": {
+    "message": "arquivo json inválido."
+  },
+  "confirm_clear": {
+    "message": "tem certeza de que deseja excluir todos os itens?"
+  },
+  "placeholder_user": {
+    "message": "nome de usuário"
+  },
+  "placeholder_topic": {
+    "message": "nome do tópico"
+  },
+  "placeholder_entry": {
+    "message": "id da entrada"
+  },
+  "options_subscriptions": {
+    "message": "Assinaturas"
+  },
+  "placeholder_remote_url": {
+    "message": "URL da lista remota (JSON)"
+  },
+  "options_sub_add": {
+    "message": "Adicionar"
+  },
+  "options_sub_interval": {
+    "message": "Intervalo de Sincronização:"
+  },
+  "options_sub_6h": {
+    "message": "6 Horas"
+  },
+  "options_sub_12h": {
+    "message": "12 Horas"
+  },
+  "options_sub_1d": {
+    "message": "1 Dia"
+  },
+  "options_sub_2d": {
+    "message": "2 Dias"
+  },
+  "options_sub_1w": {
+    "message": "1 Semana"
+  },
+  "options_sub_1m": {
+    "message": "1 Mês"
+  },
+  "options_sub_update_all": {
+    "message": "Atualizar Tudo"
+  },
+  "options_sub_updating": {
+    "message": "Sincronizando..."
+  },
+  "options_sub_updated": {
+    "message": "concluído!"
+  },
+  "options_sub_update_error": {
+    "message": "erro!"
+  },
+  "alert_duplicate_url": {
+    "message": "Esta URL já existe."
+  },
+  "alert_permission_denied": {
+    "message": "Permissão negada para esta URL."
+  },
+  "alert_invalid_url": {
+    "message": "Formato de URL inválido."
+  },
+  "time_never": {
+    "message": "Nunca"
+  },
+  "time_just_now": {
+    "message": "Agora mesmo"
+  },
+  "time_minutes_ago": {
+    "message": "$1 minutos atrás",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "$1 horas atrás",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_days_ago": {
+    "message": "$1 dias atrás",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "meta_updated": {
+    "message": "Atualizado:"
+  },
+  "meta_items": {
+    "message": "Itens:"
+  },
+  "btn_open_url": {
+    "message": "Abrir URL"
+  },
+  "btn_update_now": {
+    "message": "Atualizar agora"
+  },
+  "btn_remove": {
+    "message": "Remover"
+  },
+  "options_add_all": {
+    "message": "adicionar tudo"
+  },
+  "suggestion_missing_items": {
+    "message": "itens ausentes na lista pré-carregada: "
+  },
+  "suggestion_items_count": {
+    "message": " itens encontrados."
+  },
+  "options_integrations": {
+    "message": "Integrações"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "Enviar"
+  },
+  "int_btn_mobile": {
+    "message": "Enviar (Celular)"
+  },
+  "int_config_title": {
+    "message": "Configurar"
+  },
+  "int_config_desktop": {
+    "message": "Desktop"
+  },
+  "int_config_desktop_li1": {
+    "message": "Instale o Meshranium Connect neste computador"
+  },
+  "int_config_desktop_li2": {
+    "message": "Inicie-o e mantenha-o na bandeja do sistema"
+  },
+  "int_config_desktop_li3": {
+    "message": "Esta extensão se conecta a ele automaticamente"
+  },
+  "int_config_mobile": {
+    "message": "Celular"
+  },
+  "int_config_mobile_p": {
+    "message": "Instale o Meshranium Mobile no seu celular"
+  },
+  "int_config_mobile_li2": {
+    "message": "Emparelhe uma vez com um código do Meshranium Connect"
+  },
+  "dialog_confirm": {
+    "message": "confirmar"
+  },
+  "dialog_cancel": {
+    "message": "cancelar"
+  },
+  "int_status_connected": {
+    "message": "Meshranium Connect conectado."
+  },
+  "int_status_mobile": {
+    "message": "Transferência móvel pronta."
+  },
+  "int_state_checking": {
+    "message": "Verificando..."
+  },
+  "int_state_online": {
+    "message": "Conectado"
+  },
+  "int_state_offline": {
+    "message": "Desconectado"
+  },
+  "int_state_disabled": {
+    "message": "Desativado"
+  },
+  "int_status_no_permission": {
+    "message": "A permissão de Native Messaging não foi concedida."
+  },
+  "int_status_host_missing": {
+    "message": "O host nativo não está instalado ou autorizado."
+  },
+  "int_export_entries": {
+    "message": "Exportar entradas"
+  },
+  "int_export_wordlists": {
+    "message": "Exportar listas de palavras"
+  },
+  "int_status_app_not_running": {
+    "message": "O aplicativo de destino não está em execução."
+  },
+  "int_no_entries": {
+    "message": "nenhuma aba do ekşi sözlük aberta."
+  },
+  "int_soon": {
+    "message": "Em breve"
+  },
+  "int_action_share_word": {
+    "message": "Compartilhar entrada"
+  },
+  "int_action_wordlists_table": {
+    "message": "Listas de palavras como tabela"
+  },
+  "options_block_button_mode": {
+    "message": "Botões de bloqueio"
+  },
+  "options_show_blocked": {
+    "message": "Mostrar itens bloqueados"
+  },
+  "block_mode_always": {
+    "message": "Sempre"
+  },
+  "block_mode_hover": {
+    "message": "Ao passar o mouse"
+  },
+  "block_mode_hidden": {
+    "message": "Ocultos"
+  },
+  "btn_undo": {
+    "message": "Desfazer"
+  },
+  "options_search": {
+    "message": "Pesquisar..."
+  },
+  "options_list_limit": {
+    "message": "Pesquise para refinar a lista."
+  },
+  "alert_remote_invalid": {
+    "message": "Não foi possível verificar a lista."
+  },
+  "sub_sync_failed": {
+    "message": "A última atualização falhou."
+  },
+  "btn_share_image": {
+    "message": "Compartilhar como imagem"
+  },
+  "share_image_copied": {
+    "message": "Imagem copiada."
+  },
+  "share_image_saved": {
+    "message": "Imagem baixada."
+  },
+  "share_image_failed": {
+    "message": "Não foi possível criar a imagem."
+  },
+  "btn_copy_link": {
+    "message": "Copiar link"
+  },
+  "btn_download": {
+    "message": "Baixar"
+  },
+  "btn_open_original": {
+    "message": "Abrir original"
+  },
+  "image_alt": {
+    "message": "Imagem"
+  },
+  "alert_topic_unblocked": {
+    "message": "tópico desbloqueado"
+  },
+  "alert_entry_unblocked": {
+    "message": "entrada desbloqueada"
+  },
+  "options_sort_default": {
+    "message": "Padrão"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "Mostrar mais"
+  },
+  "options_sub_export": {
+    "message": "Exportar assinaturas"
+  },
+  "options_sub_import": {
+    "message": "Importar assinaturas"
+  },
+  "alert_sub_import_success": {
+    "message": "Assinaturas importadas."
+  },
+  "alert_sub_import_invalid": {
+    "message": "Arquivo de assinaturas inválido."
+  }
+}

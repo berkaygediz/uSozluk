@@ -1,0 +1,395 @@
+{
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "ekşi sözlük에서 사용자, 주제, 항목을 차단합니다. 콘텐츠 자동 펼치기, 링크 이미지 표시, 고급 UI 설정."
+  },
+  "btn_block_user": {
+    "message": "이 사용자 차단"
+  },
+  "btn_block_topic": {
+    "message": "이 주제 숨기기"
+  },
+  "btn_block_entry": {
+    "message": "이 항목 숨기기"
+  },
+  "btn_unblock": {
+    "message": "차단 해제"
+  },
+  "alert_user_blocked": {
+    "message": "사용자를 차단했습니다"
+  },
+  "status_blocked": {
+    "message": "차단됨"
+  },
+  "tweak_auto_expand": {
+    "message": "콘텐츠 자동 펼치기"
+  },
+  "tweak_auto_images": {
+    "message": "링크의 이미지 표시"
+  },
+  "popup_filtering": {
+    "message": "필터링"
+  },
+  "popup_users": {
+    "message": "사용자"
+  },
+  "popup_topics": {
+    "message": "주제"
+  },
+  "popup_entries": {
+    "message": "항목"
+  },
+  "popup_open_options": {
+    "message": "옵션"
+  },
+  "options_blocked_users": {
+    "message": "차단한 사용자"
+  },
+  "options_blocked_topics": {
+    "message": "차단한 주제"
+  },
+  "options_blocked_entries": {
+    "message": "차단한 항목"
+  },
+  "options_show": {
+    "message": "표시"
+  },
+  "options_export": {
+    "message": "내보내기"
+  },
+  "options_import": {
+    "message": "가져오기"
+  },
+  "options_clear_all": {
+    "message": "모두 지우기"
+  },
+  "options_refresh": {
+    "message": "새로 고침"
+  },
+  "options_add_user": {
+    "message": "사용자 추가"
+  },
+  "options_add_topic": {
+    "message": "주제 추가"
+  },
+  "options_add_entry": {
+    "message": "항목 추가"
+  },
+  "options_customization": {
+    "message": "맞춤 설정"
+  },
+  "options_hide_block_buttons": {
+    "message": "차단 버튼 숨기기"
+  },
+  "alert_topic_blocked": {
+    "message": "주제를 차단했습니다"
+  },
+  "alert_entry_blocked": {
+    "message": "항목을 차단했습니다"
+  },
+  "alert_user_unblocked": {
+    "message": "사용자 차단을 해제했습니다"
+  },
+  "btn_block": {
+    "message": "차단"
+  },
+  "alert_duplicate_item": {
+    "message": "이 항목은 이미 목록에 있습니다."
+  },
+  "alert_import_success": {
+    "message": "가져오기 성공!"
+  },
+  "alert_import_invalid": {
+    "message": "잘못된 json 파일입니다."
+  },
+  "confirm_clear": {
+    "message": "모든 항목을 삭제하시겠습니까?"
+  },
+  "placeholder_user": {
+    "message": "사용자 이름"
+  },
+  "placeholder_topic": {
+    "message": "주제 이름"
+  },
+  "placeholder_entry": {
+    "message": "항목 id"
+  },
+  "options_subscriptions": {
+    "message": "구독"
+  },
+  "placeholder_remote_url": {
+    "message": "원격 목록 URL (JSON)"
+  },
+  "options_sub_add": {
+    "message": "추가"
+  },
+  "options_sub_interval": {
+    "message": "동기화 간격:"
+  },
+  "options_sub_6h": {
+    "message": "6시간"
+  },
+  "options_sub_12h": {
+    "message": "12시간"
+  },
+  "options_sub_1d": {
+    "message": "1일"
+  },
+  "options_sub_2d": {
+    "message": "2일"
+  },
+  "options_sub_1w": {
+    "message": "1주"
+  },
+  "options_sub_1m": {
+    "message": "1개월"
+  },
+  "options_sub_update_all": {
+    "message": "모두 업데이트"
+  },
+  "options_sub_updating": {
+    "message": "동기화 중..."
+  },
+  "options_sub_updated": {
+    "message": "완료!"
+  },
+  "options_sub_update_error": {
+    "message": "오류!"
+  },
+  "alert_duplicate_url": {
+    "message": "이 URL은 이미 존재합니다."
+  },
+  "alert_permission_denied": {
+    "message": "이 URL에 대한 액세스 권한이 거부되었습니다."
+  },
+  "alert_invalid_url": {
+    "message": "잘못된 URL 형식입니다."
+  },
+  "time_never": {
+    "message": "없음"
+  },
+  "time_just_now": {
+    "message": "방금"
+  },
+  "time_minutes_ago": {
+    "message": "$1분 전",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_hours_ago": {
+    "message": "$1시간 전",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "time_days_ago": {
+    "message": "$1일 전",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "meta_updated": {
+    "message": "업데이트됨:"
+  },
+  "meta_items": {
+    "message": "항목:"
+  },
+  "btn_open_url": {
+    "message": "URL 열기"
+  },
+  "btn_update_now": {
+    "message": "지금 업데이트"
+  },
+  "btn_remove": {
+    "message": "제거"
+  },
+  "options_add_all": {
+    "message": "모두 추가"
+  },
+  "suggestion_missing_items": {
+    "message": "미리 로드된 목록에 없는 항목: "
+  },
+  "suggestion_items_count": {
+    "message": "개를 찾았습니다."
+  },
+  "options_integrations": {
+    "message": "통합"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "푸시"
+  },
+  "int_btn_mobile": {
+    "message": "보내기 (모바일)"
+  },
+  "int_config_title": {
+    "message": "설정"
+  },
+  "int_config_desktop": {
+    "message": "데스크톱"
+  },
+  "int_config_desktop_li1": {
+    "message": "이 컴퓨터에 Meshranium Connect 설치"
+  },
+  "int_config_desktop_li2": {
+    "message": "실행하고 시스템 트레이에 유지"
+  },
+  "int_config_desktop_li3": {
+    "message": "이 확장 프로그램이 자동으로 연결됩니다"
+  },
+  "int_config_mobile": {
+    "message": "모바일"
+  },
+  "int_config_mobile_p": {
+    "message": "휴대폰에 Meshranium Mobile 설치"
+  },
+  "int_config_mobile_li2": {
+    "message": "Meshranium Connect의 코드로 한 번 페어링"
+  },
+  "dialog_confirm": {
+    "message": "확인"
+  },
+  "dialog_cancel": {
+    "message": "취소"
+  },
+  "int_status_connected": {
+    "message": "Meshranium Connect에 연결되었습니다."
+  },
+  "int_status_mobile": {
+    "message": "모바일 전송 준비 완료."
+  },
+  "int_state_checking": {
+    "message": "확인 중..."
+  },
+  "int_state_online": {
+    "message": "연결됨"
+  },
+  "int_state_offline": {
+    "message": "연결 안 됨"
+  },
+  "int_state_disabled": {
+    "message": "꺼짐"
+  },
+  "int_status_no_permission": {
+    "message": "네이티브 메시징 권한이 허용되지 않았습니다."
+  },
+  "int_status_host_missing": {
+    "message": "네이티브 호스트가 설치되지 않았거나 승인되지 않았습니다."
+  },
+  "int_export_entries": {
+    "message": "항목 내보내기"
+  },
+  "int_export_wordlists": {
+    "message": "단어 목록 내보내기"
+  },
+  "int_status_app_not_running": {
+    "message": "대상 앱이 실행 중이 아닙니다."
+  },
+  "int_no_entries": {
+    "message": "열린 ekşi sözlük 탭이 없습니다."
+  },
+  "int_soon": {
+    "message": "곧 출시"
+  },
+  "int_action_share_word": {
+    "message": "항목 공유"
+  },
+  "int_action_wordlists_table": {
+    "message": "단어 목록을 표로"
+  },
+  "options_block_button_mode": {
+    "message": "차단 버튼"
+  },
+  "options_show_blocked": {
+    "message": "차단한 항목 표시"
+  },
+  "block_mode_always": {
+    "message": "항상"
+  },
+  "block_mode_hover": {
+    "message": "호버 시"
+  },
+  "block_mode_hidden": {
+    "message": "숨김"
+  },
+  "btn_undo": {
+    "message": "실행 취소"
+  },
+  "options_search": {
+    "message": "검색..."
+  },
+  "options_list_limit": {
+    "message": "검색하여 목록을 좁히세요."
+  },
+  "alert_remote_invalid": {
+    "message": "목록을 확인할 수 없습니다."
+  },
+  "sub_sync_failed": {
+    "message": "마지막 업데이트에 실패했습니다."
+  },
+  "btn_share_image": {
+    "message": "이미지로 공유"
+  },
+  "share_image_copied": {
+    "message": "이미지를 복사했습니다."
+  },
+  "share_image_saved": {
+    "message": "이미지를 다운로드했습니다."
+  },
+  "share_image_failed": {
+    "message": "이미지를 만들 수 없습니다."
+  },
+  "btn_copy_link": {
+    "message": "링크 복사"
+  },
+  "btn_download": {
+    "message": "다운로드"
+  },
+  "btn_open_original": {
+    "message": "원본 열기"
+  },
+  "image_alt": {
+    "message": "이미지"
+  },
+  "alert_topic_unblocked": {
+    "message": "주제 차단을 해제했습니다"
+  },
+  "alert_entry_unblocked": {
+    "message": "항목 차단을 해제했습니다"
+  },
+  "options_sort_default": {
+    "message": "기본"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "더 보기"
+  },
+  "options_sub_export": {
+    "message": "구독 내보내기"
+  },
+  "options_sub_import": {
+    "message": "구독 가져오기"
+  },
+  "alert_sub_import_success": {
+    "message": "구독을 가져왔습니다."
+  },
+  "alert_sub_import_invalid": {
+    "message": "잘못된 구독 파일입니다."
+  }
+}

@@ -1,0 +1,47 @@
+name: Tree Sync Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  sync-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare chromium and firefox trees
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            rel="${f#chromium/}"
+            if [ ! -f "firefox/$rel" ]; then
+              echo "::error::Missing in firefox/: $rel"
+              fail=1
+              continue
+            fi
+            if [[ "$rel" == *.js ]]; then
+              if ! diff -u <(sed 's/chrome\./browser./g' "$f") <(sed 's/chrome\./browser./g' "firefox/$rel") > /tmp/drift.txt; then
+                echo "::error::JS drift after namespace normalization: $rel"
+                cat /tmp/drift.txt
+                fail=1
+              fi
+            else
+              if ! diff -u "$f" "firefox/$rel" > /tmp/drift.txt; then
+                echo "::error::File drift: $rel"
+                cat /tmp/drift.txt
+                fail=1
+              fi
+            fi
+          done < <(find chromium -type f ! -name "manifest.json" ! -name "background.js")
+          while IFS= read -r f; do
+            rel="${f#firefox/}"
+            if [ ! -f "chromium/$rel" ]; then
+              echo "::error::Missing in chromium/: $rel"
+              fail=1
+            fi
+          done < <(find firefox -type f ! -name "manifest.json" ! -name "background.js")
+          exit $fail

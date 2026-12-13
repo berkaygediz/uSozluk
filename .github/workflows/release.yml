@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "*.*.*.*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Format version
+        id: version
+        run: echo "VERSION=${GITHUB_REF_NAME//./-}" >> $GITHUB_OUTPUT
+
+      - name: Package Chromium
+        run: |
+          cd chromium
+          zip -r ../usozluk-chromium-${{ steps.version.outputs.VERSION }}.zip .
+
+      - name: Package Firefox
+        run: |
+          cd firefox
+          zip -r ../usozluk-firefox-${{ steps.version.outputs.VERSION }}.zip .
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            usozluk-chromium-${{ steps.version.outputs.VERSION }}.zip
+            usozluk-firefox-${{ steps.version.outputs.VERSION }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

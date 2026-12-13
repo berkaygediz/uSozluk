@@ -1,269 +1,380 @@
 {
-    "app_name": {
-        "message": "uSozluk - block & tweak for ekşi sözlük"
-    },
-    "app_description": {
-        "message": "block users, topics and entries on ekşi sözlük. auto-expand content, show linked images, advanced ui settings."
-    },
-    "btn_block_user": {
-        "message": "block this user"
-    },
-    "btn_block_topic": {
-        "message": "hide this topic"
-    },
-    "btn_block_entry": {
-        "message": "hide this entry"
-    },
-    "btn_unblock": {
-        "message": "unblock"
-    },
-    "alert_user_blocked": {
-        "message": "user blocked"
-    },
-    "status_blocked": {
-        "message": "blocked"
-    },
-    "tweak_auto_expand": {
-        "message": "auto-expand content"
-    },
-    "tweak_auto_images": {
-        "message": "show images in links"
-    },
-    "popup_filtering": {
-        "message": "Filtering"
-    },
-    "popup_status": {
-        "message": "status"
-    },
-    "popup_users": {
-        "message": "users"
-    },
-    "popup_topics": {
-        "message": "topics"
-    },
-    "popup_entries": {
-        "message": "entries"
-    },
-    "popup_adaptive_tweaks": {
-        "message": "adaptive tweaks"
-    },
-    "popup_open_options": {
-        "message": "options"
-    },
-    "options_blocked_users": {
-        "message": "blocked users"
-    },
-    "options_blocked_topics": {
-        "message": "blocked topics"
-    },
-    "options_blocked_entries": {
-        "message": "blocked entries"
-    },
-    "options_show": {
-        "message": "show"
-    },
-    "options_export": {
-        "message": "export"
-    },
-    "options_import": {
-        "message": "import"
-    },
-    "options_clear_all": {
-        "message": "clear all"
-    },
-    "options_refresh": {
-        "message": "refresh"
-    },
-    "options_add_user": {
-        "message": "add user"
-    },
-    "options_add_topic": {
-        "message": "add topic"
-    },
-    "options_add_entry": {
-        "message": "add entry"
-    },
-    "options_customization": {
-        "message": "Customization"
-    },
-    "options_hide_block_buttons": {
-        "message": "hide block buttons"
-    },
-    "alert_topic_blocked": {
-        "message": "topic blocked"
-    },
-    "alert_entry_blocked": {
-        "message": "entry blocked"
-    },
-    "alert_user_unblocked": {
-        "message": "user unblocked"
-    },
-    "btn_block": {
-        "message": "block"
-    },
-    "alert_duplicate_item": {
-        "message": "this item is already in the list."
-    },
-    "alert_import_success": {
-        "message": "import successful!"
-    },
-    "alert_import_invalid": {
-        "message": "invalid json file."
-    },
-    "confirm_clear": {
-        "message": "are you sure you want to delete all items?"
-    },
-    "placeholder_user": {
-        "message": "username"
-    },
-    "placeholder_topic": {
-        "message": "topic name"
-    },
-    "placeholder_entry": {
-        "message": "entry id"
-    },
-    "options_subscriptions": {
-        "message": "Subscriptions"
-    },
-    "placeholder_remote_url": {
-        "message": "remote list url (json)"
-    },
-    "options_sub_add": {
-        "message": "add"
-    },
-    "options_sub_interval": {
-        "message": "sync interval:"
-    },
-    "options_sub_10s": {
-        "message": "10 seconds (test)"
-    },
-    "options_sub_6h": {
-        "message": "6 hours"
-    },
-    "options_sub_12h": {
-        "message": "12 hours"
-    },
-    "options_sub_1d": {
-        "message": "1 day"
-    },
-    "options_sub_2d": {
-        "message": "2 days"
-    },
-    "options_sub_1w": {
-        "message": "1 week"
-    },
-    "options_sub_1m": {
-        "message": "1 month"
-    },
-    "options_sub_update_all": {
-        "message": "update now"
-    },
-    "options_sub_updating": {
-        "message": "updating..."
-    },
-    "options_sub_updated": {
-        "message": "completed!"
-    },
-    "options_sub_update_error": {
-        "message": "error!"
-    },
-    "alert_duplicate_url": {
-        "message": "this url is already added."
-    },
-    "alert_permission_denied": {
-        "message": "permission to access url denied."
-    },
-    "alert_invalid_url": {
-        "message": "invalid url format."
-    },
-    "time_never": {
-        "message": "never"
-    },
-    "time_just_now": {
-        "message": "just now"
-    },
-    "time_minutes_ago": {
-        "message": "$1 minute(s) ago"
-    },
-    "time_hours_ago": {
-        "message": "$1 hour(s) ago"
-    },
-    "time_days_ago": {
-        "message": "$1 day(s) ago"
-    },
-    "meta_updated": {
-        "message": "updated:"
-    },
-    "meta_items": {
-        "message": "items:"
-    },
-    "btn_open_url": {
-        "message": "open url"
-    },
-    "btn_update_now": {
-        "message": "update now"
-    },
-    "btn_remove": {
-        "message": "remove"
-    },
-    "options_add_all": {
-        "message": "add all"
-    },
-    "suggestion_missing_items": {
-        "message": "missing items in preloaded list: "
-    },
-    "suggestion_items_count": {
-        "message": " items found."
-    },
-    "error_loading_suggestions": {
-        "message": "error loading suggestions:"
-    },
-    "options_integrations": {
-        "message": "Integrations"
-    },
-    "int_openlapis_exp": {
-        "message": "OpenLapis"
-    },
-    "int_action_documentize": {
-        "message": "documentize"
-    },
-    "int_action_send_details": {
-        "message": "send details"
-    },
-    "int_action_summarize_llm": {
-        "message": "summarize (llm)"
-    },
-    "int_action_research_web": {
-        "message": "research (web+llm)"
-    },
-    "int_action_import_table": {
-        "message": "import table"
-    },
-    "int_action_extract_authors": {
-        "message": "list authors"
-    },
-    "int_action_export_blocked_items": {
-        "message": "export blocked items"
-    },
-    "int_btn_push": {
-        "message": "push"
-    },
-    "int_config_title": {
-        "message": "Configuration"
-    },
-    "int_config_desktop": {
-        "message": "Desktop"
-    },
-    "int_config_desktop_li1": {
-        "message": "latest version apps must be installed"
-    },
-    "int_config_desktop_li2": {
-        "message": "native messaging host must be registered"
-    },
-    "int_config_mobile": {
-        "message": "Mobile"
-    },
-    "int_config_mobile_p": {
-        "message": "- OpenLapis Connect app coming soon."
-    }
+  "app_name": {
+    "message": "uSozluk - block & tweak for ekşi sözlük"
+  },
+  "app_description": {
+    "message": "block users, topics and entries on ekşi sözlük. auto-expand content, show linked images, advanced ui settings."
+  },
+  "btn_block_user": {
+    "message": "block this user"
+  },
+  "btn_block_topic": {
+    "message": "hide this topic"
+  },
+  "btn_block_entry": {
+    "message": "hide this entry"
+  },
+  "btn_unblock": {
+    "message": "unblock"
+  },
+  "alert_user_blocked": {
+    "message": "user blocked"
+  },
+  "status_blocked": {
+    "message": "blocked"
+  },
+  "tweak_auto_expand": {
+    "message": "auto-expand content"
+  },
+  "tweak_auto_images": {
+    "message": "show images in links"
+  },
+  "popup_filtering": {
+    "message": "Filtering"
+  },
+  "popup_users": {
+    "message": "users"
+  },
+  "popup_topics": {
+    "message": "topics"
+  },
+  "popup_entries": {
+    "message": "entries"
+  },
+  "popup_open_options": {
+    "message": "options"
+  },
+  "options_blocked_users": {
+    "message": "blocked users"
+  },
+  "options_blocked_topics": {
+    "message": "blocked topics"
+  },
+  "options_blocked_entries": {
+    "message": "blocked entries"
+  },
+  "options_show": {
+    "message": "show"
+  },
+  "options_export": {
+    "message": "export"
+  },
+  "options_import": {
+    "message": "import"
+  },
+  "options_clear_all": {
+    "message": "clear all"
+  },
+  "options_refresh": {
+    "message": "refresh"
+  },
+  "options_add_user": {
+    "message": "add user"
+  },
+  "options_add_topic": {
+    "message": "add topic"
+  },
+  "options_add_entry": {
+    "message": "add entry"
+  },
+  "options_customization": {
+    "message": "Customization"
+  },
+  "options_hide_block_buttons": {
+    "message": "hide block buttons"
+  },
+  "alert_topic_blocked": {
+    "message": "topic blocked"
+  },
+  "alert_entry_blocked": {
+    "message": "entry blocked"
+  },
+  "alert_user_unblocked": {
+    "message": "user unblocked"
+  },
+  "btn_block": {
+    "message": "block"
+  },
+  "alert_duplicate_item": {
+    "message": "this item is already in the list."
+  },
+  "alert_import_success": {
+    "message": "import successful!"
+  },
+  "alert_import_invalid": {
+    "message": "invalid json file."
+  },
+  "confirm_clear": {
+    "message": "are you sure you want to delete all items?"
+  },
+  "placeholder_user": {
+    "message": "username"
+  },
+  "placeholder_topic": {
+    "message": "topic name"
+  },
+  "placeholder_entry": {
+    "message": "entry id"
+  },
+  "options_subscriptions": {
+    "message": "Subscriptions"
+  },
+  "placeholder_remote_url": {
+    "message": "remote list url (json)"
+  },
+  "options_sub_add": {
+    "message": "add"
+  },
+  "options_sub_interval": {
+    "message": "sync interval:"
+  },
+  "options_sub_6h": {
+    "message": "6 hours"
+  },
+  "options_sub_12h": {
+    "message": "12 hours"
+  },
+  "options_sub_1d": {
+    "message": "1 day"
+  },
+  "options_sub_2d": {
+    "message": "2 days"
+  },
+  "options_sub_1w": {
+    "message": "1 week"
+  },
+  "options_sub_1m": {
+    "message": "1 month"
+  },
+  "options_sub_update_all": {
+    "message": "update now"
+  },
+  "options_sub_updating": {
+    "message": "updating..."
+  },
+  "options_sub_updated": {
+    "message": "completed!"
+  },
+  "options_sub_update_error": {
+    "message": "error!"
+  },
+  "alert_duplicate_url": {
+    "message": "this url is already added."
+  },
+  "alert_permission_denied": {
+    "message": "permission to access url denied."
+  },
+  "alert_invalid_url": {
+    "message": "invalid url format."
+  },
+  "time_never": {
+    "message": "never"
+  },
+  "time_just_now": {
+    "message": "just now"
+  },
+  "time_minutes_ago": {
+    "message": "$1 minute(s) ago"
+  },
+  "time_hours_ago": {
+    "message": "$1 hour(s) ago"
+  },
+  "time_days_ago": {
+    "message": "$1 day(s) ago"
+  },
+  "meta_updated": {
+    "message": "updated:"
+  },
+  "meta_items": {
+    "message": "items:"
+  },
+  "btn_open_url": {
+    "message": "open url"
+  },
+  "btn_update_now": {
+    "message": "update now"
+  },
+  "btn_remove": {
+    "message": "remove"
+  },
+  "options_add_all": {
+    "message": "add all"
+  },
+  "suggestion_missing_items": {
+    "message": "missing items in preloaded list: "
+  },
+  "suggestion_items_count": {
+    "message": " items found."
+  },
+  "options_integrations": {
+    "message": "Integrations"
+  },
+  "int_meshranium_exp": {
+    "message": "Meshranium"
+  },
+  "int_btn_push": {
+    "message": "Push"
+  },
+  "int_btn_mobile": {
+    "message": "Send (Mobile)"
+  },
+  "int_config_title": {
+    "message": "Setup"
+  },
+  "int_config_desktop": {
+    "message": "Desktop"
+  },
+  "int_config_desktop_li1": {
+    "message": "Install Meshranium Connect on this computer"
+  },
+  "int_config_desktop_li2": {
+    "message": "Start it and keep it in the tray"
+  },
+  "int_config_desktop_li3": {
+    "message": "This extension connects to it automatically"
+  },
+  "int_config_mobile": {
+    "message": "Mobile"
+  },
+  "int_config_mobile_p": {
+    "message": "Install Meshranium Mobile on your phone"
+  },
+  "int_config_mobile_li2": {
+    "message": "Pair once with a code from Meshranium Connect"
+  },
+  "dialog_confirm": {
+    "message": "confirm"
+  },
+  "dialog_cancel": {
+    "message": "cancel"
+  },
+  "int_status_connected": {
+    "message": "Meshranium Connect connected."
+  },
+  "int_status_mobile": {
+    "message": "Mobile transfer ready."
+  },
+  "int_state_checking": {
+    "message": "Checking..."
+  },
+  "int_state_online": {
+    "message": "Connected"
+  },
+  "int_state_offline": {
+    "message": "Not connected"
+  },
+  "int_state_disabled": {
+    "message": "Off"
+  },
+  "int_status_no_permission": {
+    "message": "Native Messaging permission was not granted."
+  },
+  "int_status_host_missing": {
+    "message": "Native host is not installed or authorized."
+  },
+  "int_export_entries": {
+    "message": "Export Entries"
+  },
+  "int_export_wordlists": {
+    "message": "Export Wordlists"
+  },
+  "int_status_app_not_running": {
+    "message": "Target app is not running."
+  },
+  "int_no_entries": {
+    "message": "no open ekşi sözlük tab."
+  },
+  "int_soon": {
+    "message": "Soon"
+  },
+  "int_action_share_word": {
+    "message": "Share Entry"
+  },
+  "int_action_wordlists_table": {
+    "message": "Wordlists as Table"
+  },
+  "options_block_button_mode": {
+    "message": "Block buttons"
+  },
+  "options_show_blocked": {
+    "message": "Show blocked items"
+  },
+  "block_mode_always": {
+    "message": "Always"
+  },
+  "block_mode_hover": {
+    "message": "On hover"
+  },
+  "block_mode_hidden": {
+    "message": "Hidden"
+  },
+  "btn_undo": {
+    "message": "Undo"
+  },
+  "options_search": {
+    "message": "Search..."
+  },
+  "options_list_limit": {
+    "message": "Search to narrow the list."
+  },
+  "alert_remote_invalid": {
+    "message": "The list could not be verified."
+  },
+  "sub_sync_failed": {
+    "message": "Last update failed."
+  },
+  "btn_share_image": {
+    "message": "Share as image"
+  },
+  "share_image_copied": {
+    "message": "Image copied."
+  },
+  "share_image_saved": {
+    "message": "Image downloaded."
+  },
+  "share_image_failed": {
+    "message": "Could not create the image."
+  },
+  "btn_copy_link": {
+    "message": "Copy link"
+  },
+  "btn_download": {
+    "message": "Download"
+  },
+  "btn_open_original": {
+    "message": "Open original"
+  },
+  "image_alt": {
+    "message": "Image"
+  },
+  "alert_topic_unblocked": {
+    "message": "topic unblocked"
+  },
+  "alert_entry_unblocked": {
+    "message": "entry unblocked"
+  },
+  "options_sort_default": {
+    "message": "Default"
+  },
+  "options_sort_az": {
+    "message": "A-Z"
+  },
+  "options_sort_za": {
+    "message": "Z-A"
+  },
+  "options_show_more": {
+    "message": "Show more"
+  },
+  "options_sub_export": {
+    "message": "Export subscriptions"
+  },
+  "options_sub_import": {
+    "message": "Import subscriptions"
+  },
+  "alert_sub_import_success": {
+    "message": "Subscriptions imported."
+  },
+  "alert_sub_import_invalid": {
+    "message": "Invalid subscription file."
+  }
 }

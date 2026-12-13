@@ -1,110 +1,132 @@
+// uSozluk - background
+import { startMeshraniumKeepalive } from "./modules/integrations/meshraniumStatus.js";
+
+startMeshraniumKeepalive();
+
 let syncIntervalTimer = null;
 
-chrome.storage.local.get(["syncIntervalMinutes"], (data) => {
-  const interval = data.syncIntervalMinutes || 1440;
-  setupSyncInterval(interval);
-});
+const SYNC_ALARM = "syncRemoteLists";
+const DEFAULT_INTERVAL = 1440;
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  try {
-    if (request.action === "fetchUrl") {
-      const url = request.url;
-      fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        headers: {
-          Accept:
-            "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-          "User-Agent": navigator.userAgent,
-        },
+  if (request.action === "fetchUrl") {
+    let url = request.url;
+    if (url.includes("soz.lk/i/")) {
+      url = url.replace("soz.lk/i/", "eksisozluk.com/img/");
+    }
+
+    fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: {
+        Accept: "*/*",
+      },
+    })
+      .then(async (response) => {
+        const finalUrl = response.url;
+        const contentType = response.headers.get("content-type");
+
+        if (contentType?.startsWith("image/")) return { imageUrl: finalUrl };
+
+        if (contentType?.includes("text/html")) {
+          const text = await response.text();
+          const ogMatch = text.match(
+            /<meta\s+property="og:image"\s+content="([^"]+)"/i,
+          );
+          if (ogMatch?.[1]) return { imageUrl: ogMatch[1] };
+          const linkMatch = text.match(
+            /<link\s+rel="image_src"\s+href="([^"]+)"/i,
+          );
+          if (linkMatch?.[1]) return { imageUrl: linkMatch[1] };
+        }
+
+        if (finalUrl !== url && /\.(jpeg|jpg|gif|png|webp)$/i.test(finalUrl))
+          return { imageUrl: finalUrl };
+
+        return { imageUrl: null };
       })
-        .then(async (response) => {
-          const finalUrl = response.url;
-          const contentType = response.headers.get("content-type");
-          if (contentType?.startsWith("image/")) return { imageUrl: finalUrl };
-          if (contentType?.includes("text/html")) {
-            const text = await response.text();
-            const ogMatch = text.match(
-              /<meta\s+property="og:image"\s+content="([^"]+)"/i,
-            );
-            if (ogMatch?.[1]) return { imageUrl: ogMatch[1] };
-            const linkMatch = text.match(
-              /<link\s+rel="image_src"\s+href="([^"]+)"/i,
-            );
-            if (linkMatch?.[1]) return { imageUrl: linkMatch[1] };
-          }
-          if (finalUrl !== url && /\.(jpeg|jpg|gif|png|webp)$/i.test(finalUrl))
-            return { imageUrl: finalUrl };
-          return { imageUrl: null };
-        })
-        .then(sendResponse)
-        .catch((error) => {
-          console.error("Background fetch error:", error);
-          sendResponse({ imageUrl: null });
-        });
-      return true;
-    }
+      .then(sendResponse)
+      .catch((error) => {
+        console.error("uSozluk: fetch error:", error);
+        sendResponse({ imageUrl: null });
+      });
+    return true;
+  }
 
-    if (request.action === "syncUrl") {
-      syncSingleList(request.url)
-        .then((result) => sendResponse({ success: result }))
-        .catch((err) => {
-          sendResponse({ success: false, error: err.message });
-        });
-      return true;
-    }
+  if (request.action === "syncUrl") {
+    syncSingleList(request.url)
+      .then((success) => sendResponse({ success }))
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
 
-    if (request.action === "syncAll") {
-      syncAllLists()
-        .then((result) => sendResponse(result))
-        .catch((err) => {
-          sendResponse({ success: false, error: err.message });
-        });
-      return true;
-    }
+  if (request.action === "testUrl") {
+    testRemoteUrl(request.url)
+      .then((result) => sendResponse({ success: true, ...result }))
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
 
-    if (request.action === "setSyncInterval") {
-      setupSyncInterval(request.intervalMinutes);
-      sendResponse({ success: true });
-      return true;
-    }
+  if (request.action === "syncAll") {
+    syncAllLists()
+      .then((result) => sendResponse(result))
+      .catch((error) => sendResponse({ success: false, error: error.message }));
+    return true;
+  }
 
-    if (request.action === "getNextSyncTime") {
-      if (syncIntervalTimer) {
-        const now = Date.now();
-        const intervalMs = getCurrentIntervalMs();
-        sendResponse({ nextSync: now + intervalMs });
-      } else {
-        sendResponse({ nextSync: null });
-      }
-      return true;
-    }
-  } catch (e) {
-    console.error("Background Message Error:", e);
-    sendResponse({ success: false, imageUrl: null });
+  if (request.action === "setSyncInterval") {
+    setupSyncInterval(request.intervalMinutes);
+    sendResponse({ success: true });
+    return true;
   }
 });
+
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === "install" || details.reason === "update") {
+    initializeSync();
+    setTimeout(() => syncStaleLists(), 5000);
+  }
+});
+
+chrome.runtime.onStartup.addListener(() => {
+  initializeSync();
+  setTimeout(() => syncStaleLists(), 3000);
+});
+
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === SYNC_ALARM) {
+    syncAllLists();
+  }
+});
+
+async function initializeSync() {
+  const data = await chrome.storage.local.get("syncIntervalMinutes");
+  setupSyncInterval(data.syncIntervalMinutes || DEFAULT_INTERVAL);
+}
 
 function setupSyncInterval(intervalMinutes) {
   if (syncIntervalTimer) {
     clearInterval(syncIntervalTimer);
     syncIntervalTimer = null;
   }
-
-  chrome.alarms.clear("syncRemoteLists");
-
-  const intervalMs = intervalMinutes * 60 * 1000;
+  chrome.alarms.clear(SYNC_ALARM);
 
   if (intervalMinutes < 1) {
-    syncIntervalTimer = setInterval(() => {
-      syncAllLists();
-    }, intervalMs);
+    syncIntervalTimer = setInterval(
+      () => {
+        syncAllLists();
+      },
+      intervalMinutes * 60 * 1000,
+    );
 
-    setTimeout(() => syncAllLists(), 5000);
+    chrome.alarms.create(SYNC_ALARM, {
+      periodInMinutes: 1,
+      delayInMinutes: 1,
+    });
   } else {
-    chrome.alarms.create("syncRemoteLists", {
+    chrome.alarms.create(SYNC_ALARM, {
       periodInMinutes: Math.ceil(intervalMinutes),
-      delayInMinutes: Math.ceil(intervalMinutes),
+      delayInMinutes: 1,
     });
   }
 
@@ -114,8 +136,36 @@ function setupSyncInterval(intervalMinutes) {
   });
 }
 
-function getCurrentIntervalMs() {
-  return 60000;
+async function syncStaleLists() {
+  const { remoteSubscriptions, syncIntervalMinutes } =
+    await chrome.storage.local.get([
+      "remoteSubscriptions",
+      "syncIntervalMinutes",
+    ]);
+  const interval = syncIntervalMinutes || DEFAULT_INTERVAL;
+  const now = Date.now();
+  const hasStale = (remoteSubscriptions || []).some(
+    (sub) => !sub.lastSync || now - sub.lastSync > interval * 60 * 1000,
+  );
+  if (hasStale) {
+    await syncAllLists();
+  }
+}
+
+async function testRemoteUrl(url) {
+  const res = await fetch(url, {
+    method: "GET",
+    headers: {
+      Accept: "application/json, text/plain, */*",
+      "Cache-Control": "no-cache",
+      Pragma: "no-cache",
+    },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+  const data = await res.json();
+  if (!Array.isArray(data)) throw new Error("JSON is not an array");
+  return { count: data.filter((item) => typeof item === "string").length };
 }
 
 async function syncSingleList(targetUrl) {
@@ -126,30 +176,55 @@ async function syncSingleList(targetUrl) {
   const subIndex = subs.findIndex((s) => s.url === targetUrl);
   if (subIndex === -1) return false;
 
+  const sub = subs[subIndex];
+  const headers = {
+    Accept: "application/json, text/plain, */*",
+    "Cache-Control": "no-cache",
+    Pragma: "no-cache",
+  };
+  if (sub.etag) headers["If-None-Match"] = sub.etag;
+  if (sub.lastModified) headers["If-Modified-Since"] = sub.lastModified;
+
   try {
     const res = await fetch(targetUrl, {
       method: "GET",
-      headers: {
-        Accept: "application/json, text/plain, */*",
-        "Cache-Control": "no-cache",
-      },
+      headers,
+      cache: "no-store",
     });
+
+    sub.lastAttempt = Date.now();
+
+    if (res.status === 304) {
+      sub.lastSync = Date.now();
+      sub.lastError = null;
+      await chrome.storage.local.set({ remoteSubscriptions: subs });
+      return true;
+    }
 
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
 
     const data = await res.json();
     if (!Array.isArray(data)) throw new Error("JSON is not an array");
 
-    subs[subIndex].data = data;
-    subs[subIndex].lastSync = Date.now();
-    subs[subIndex].count = data.length;
+    sub.data = data.filter((item) => typeof item === "string");
+    sub.count = sub.data.length;
+    sub.lastSync = Date.now();
+    sub.lastError = null;
+    sub.etag = res.headers.get("etag") || "";
+    sub.lastModified = res.headers.get("last-modified") || "";
     await chrome.storage.local.set({ remoteSubscriptions: subs });
 
+    console.info("[uSozluk] synced", targetUrl, sub.count);
     return true;
   } catch (e) {
+    sub.lastAttempt = Date.now();
+    sub.lastError = e.message || String(e);
+    await chrome.storage.local.set({ remoteSubscriptions: subs });
+    console.error(`uSozluk: sync error ${targetUrl}`, e);
     return false;
   }
 }
+
 async function syncAllLists() {
   const { remoteSubscriptions } = await chrome.storage.local.get(
     "remoteSubscriptions",
@@ -174,7 +249,7 @@ async function syncAllLists() {
       if (result) successCount++;
       else failCount++;
     } catch (err) {
-      console.error(`ERROR: ${sub.url}`, err);
+      console.error(`uSozluk: sync error ${sub.url}`, err);
       failCount++;
     }
   }
@@ -189,9 +264,3 @@ async function syncAllLists() {
     failCount,
   };
 }
-
-chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === "syncRemoteLists") {
-    syncAllLists();
-  }
-});
